@@ -1,0 +1,11 @@
+model,scenario,distinct_constants,distinct_functions,distinct_predicates,num_advanced,num_constants,num_conventional,num_functions,num_predicates,token_nodes,total_nodes,tree_nodes
+gpt4o-mini,custom_0shot,2.09,0.07,1.72,0.3,2.75,0.82,0.07,1.82,4.87,13.09,8.22
+gpt4o-mini,custom_few-shot,2.65,0.63,2.91,0.48,4.55,2.5,0.7,3.05,9.24,27.25,18.02
+llama3-8b,custom_0shot,1.62,0.13,1.82,0.14,2.56,1.07,0.16,1.95,4.95,13.83,8.88
+llama3-8b,custom_few-shot,2.59,0.34,3.74,0.3,5.48,3.89,0.38,3.95,11.62,35.06,23.44
+llama3,custom_0shot,1.53,0.08,1.91,0.14,2.39,1.45,0.09,2.01,5.01,15.12,10.11
+llama3,custom_few-shot,2.82,0.62,3.36,0.32,5.47,3.51,0.7,3.61,11.12,33.57,22.45
+ministral-3b,custom_0shot,0.75,0.0,1.0,1.0,1.5,0.0,0.0,1.75,4.0,10.75,6.75
+ministral-3b,custom_few-shot,1.32,0.21,1.51,0.08,1.91,0.72,0.25,1.6,3.95,10.99,7.04
+ministral-8b,custom_0shot,1.02,0.0,1.66,0.89,1.87,0.57,0.0,1.87,4.09,11.91,7.81
+ministral-8b,custom_few-shot,1.51,0.25,2.22,0.21,2.72,1.82,0.28,2.29,5.98,18.23,12.25

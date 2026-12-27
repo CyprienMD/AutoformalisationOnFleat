@@ -1,0 +1,14 @@
+metric,value
+distinct_asts,226
+total_formulas,198540
+forall,79156
+exists,4
+and,37433
+or,6
+xor,0
+not,20867
+implies,83242
+iff,1
+avg_words_per_sentence,6.02
+avg_literals_per_formula,1.61
+mistakes,2

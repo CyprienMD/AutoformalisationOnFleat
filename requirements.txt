@@ -1,0 +1,30 @@
+transformers
+torch
+accelerate
+datasets
+pysmt
+openai
+# mistralai
+# anthropic
+lark
+bert-score
+sacrebleu
+rouge-score
+z3-solver
+statsmodels
+adjustText
+rapidfuzz
+scipy
+seaborn
+pandas
+tqdm
+outlines
+bitsandbytes
+datasets
+groq # to query open-weight language models via API
+peft # for parameter-efficient fine-tuning
+sentence_transformers # for simFOL
+sentencepiece # for loading codestral model locally 
+protobuf # for loading codestral model locally 
+lemminflect # for the lark to sentence conversion code
+nltk # for the lark to sentence conversion code

@@ -1,0 +1,619 @@
+"ESSAY","SECTION","COMPONENT TYPE","COMPONENT INDEX","COMPONENT TEXT","FORMULA","PURE FOL FORMULA"
+"124","Introduction","MajorClaim","1","childhood is definitely the happiest time of people life in two main areas","\forall p, x (Person(p) /\ PeriodOf_(x, lifeOf_(p)) /\ DifferentFrom_(x, childhoodOf_(p)) => More_Than_(childhoodOf_(p), happyFor_(p), x))","∀p ∀x ((Person(p) ∧ (PeriodOf_(x, lifeOf_(p)) ∧ DifferentFrom_(x, childhoodOf_(p)))) ⇒ More_Than_(childhoodOf_(p), happyFor_(p), x))"
+"124","Argument 1","Premise","1","children are free whatever they want to do, they are not restricted and their limitation are really rare","\forall c, t (Child(c) /\ WantsTo_(c, doing_(t)) => FreeTo_(c, doing_(t)) /\ \not Restricted(c) /\ LimitedWhen_(c, rarely))","∀c ∀t ((Child(c) ∧ WantsTo_(c, doing_(t))) ⇒ (FreeTo_(c, doing_(t)) ∧ (¬Restricted(c) ∧ LimitedWhen_(c, rarely))))"
+"124","Argument 1","Premise","2","they are in the age of growth and they are allowed whatever they want to do to experience new stuffs","\forall c (Child(c) => IsInTheAgeOf_(c, growth) /\ \forall t (WantsTo_To_(c, doing_(t), experiencingSome_(newStuffsFor_(c))) => AllowedTo_(c, doing_(t))))","∀c (Child(c) ⇒ (IsInTheAgeOf_(c, growth) ∧ ∀t (WantsTo_To_(c, doing_(t), experiencingSome_(newStuffsFor_(c))) ⇒ AllowedTo_(c, doing_(t)))))"
+"124","Argument 1","Claim","1","there is no argument and punishment for them","\forall c (Child(c) => \not \exists x ((Argument(x) /\ DiretedAt_(c, x)) \/ (Punishment(x) /\ InflictedOn_(x, c))))","∀c (Child(c) ⇒ ¬∃x ((Argument(x) ∧ DiretedAt_(c, x)) ∨ (Punishment(x) ∧ InflictedOn_(x, c))))"
+"124","Argument 2","Claim","1","in this age they are not expected to be responsible","\forall c (Child(c) => \not ExpectedToBe_(c, responsible))","∀c (Child(c) ⇒ ¬ExpectedToBe_(c, responsible))"
+"124","Argument 2","Premise","1","they do not have to educate and they do not have to work","\forall c (Child(c) => \not HasTo_(c, educating) /\ \not HasTo_(c, working))","∀c (Child(c) ⇒ (¬HasTo_(c, educating) ∧ ¬HasTo_(c, working)))"
+"124","Argument 2","Claim","2","they have a lot of time in their hand to enjoy this stage of their life","\forall c (Child(c) => HasALotOf_To_(c, time, enjoying_(childhoodOf_(c))))","∀c (Child(c) ⇒ HasALotOf_To_(c, time, enjoying_(childhoodOf_(c))))"
+"124","Argument 2","Premise","2","I made a large number of friends in this age, and I almost traveled to all cities of my county when I was in kindergarten","MadeALargeNumberOf_During_(me, friends, childhoodOf_(me)) /\ \most{c}{City(c) /\ LocatedIn_(c, countryOf_(me))}{\exists t (Time(t) /\ TravelledTo_When_(me, c, t) /\ WasInKindergartenWhen_(me, t))}","(MadeALargeNumberOf_During_(me, friends, childhoodOf_(me)) ∧ ∀*A ∀*S ((∀c (*BelongsTo_(c, *A) ⇔ (City(c) ∧ LocatedIn_(c, countryOf_(me)))) ∧ ∀c ((*BelongsTo_(c, *A) ∧ ∃t (Time(t) ∧ (TravelledTo_When_(me, c, t) ∧ WasInKindergartenWhen_(me, t)))) ⇒ *BelongsTo_(c, *S))) ⇒ *Most_(*S, *A)))"
+"124","Argument 2","Premise","3","I got familiar with different kind of animals and plants in this age","\several{k}{KindOf_(k, animal) /\ GotFamiliarWith_During_(me, k, childhoodOf_(k))} /\ \several{k}{KindOf_(k, plant) /\ GotFamiliarWith_During_(me, k, childhoodOf_(k))}","(∃*k ∃*k* (((KindOf_(*k, animal) ∧ GotFamiliarWith_During_(me, *k, childhoodOf_(*k))) ∧ (KindOf_(*k*, animal) ∧ GotFamiliarWith_During_(me, *k*, childhoodOf_(*k*)))) ∧ ¬(*k = *k*)) ∧ ∃*k ∃*k* (((KindOf_(*k, plant) ∧ GotFamiliarWith_During_(me, *k, childhoodOf_(*k))) ∧ (KindOf_(*k*, plant) ∧ GotFamiliarWith_During_(me, *k*, childhoodOf_(*k*)))) ∧ ¬(*k = *k*)))"
+"124","Conclusion","MajorClaim","1","the best phase of people life is their childhood","\forall p, x (Person(p) /\ PhaseOf_(x, lifeOf_(p)) /\ DifferentFrom_(x, childhoodOf_(p)) => BetterThan_For_(childhoodOf_(p), x, p))","∀p ∀x ((Person(p) ∧ (PhaseOf_(x, lifeOf_(p)) ∧ DifferentFrom_(x, childhoodOf_(p)))) ⇒ BetterThan_For_(childhoodOf_(p), x, p))"
+"124","Conclusion","Claim","1","They not only free to do whatever they want without any confine or punishment, but also they are free and have a lot of time in their hands to try and experience new things and enjoy them","\forall c (
+    Child(c)
+    => \forall t (WantsTo_(c, doing_(t)) => FreeTo_(c, doing_(t)))
+        /\ \not \exists x ((Punishment(x) \/ Confine(x)) /\ InflictedOn_(c, x))
+        /\ Free(c)
+        /\ HasALotOf_To_(c, time, tryingSome_(newThingsFor_(c)))
+        /\ HasALotOf_To_(c, time, experiencingSome_(newThingsFor_(c)))
+        /\ HasALotOf_To_(c, time, enjoyingSome_(newThingsFor_(c)))
+)
+","∀c (Child(c) ⇒ (∀t (WantsTo_(c, doing_(t)) ⇒ FreeTo_(c, doing_(t))) ∧ (¬∃x ((Punishment(x) ∨ Confine(x)) ∧ InflictedOn_(c, x)) ∧ (Free(c) ∧ (HasALotOf_To_(c, time, tryingSome_(newThingsFor_(c))) ∧ (HasALotOf_To_(c, time, experiencingSome_(newThingsFor_(c))) ∧ HasALotOf_To_(c, time, enjoyingSome_(newThingsFor_(c)))))))))"
+"120","Introduction","MajorClaim","1","""murdering"" criminals is therefore immoral and hard to accept","Immoral(killing_(criminals)) /\ HardToAccept(killing_(criminals))","(Immoral(killing_(criminals)) ∧ HardToAccept(killing_(criminals)))"
+"120","Argument 1","Claim","1","every human being has the right to live and no authority is empowered to deprive one of life","\forall h (Human(h) => Has_(h, theRightTo_(living))) /\ \not(\exists a (Authority(a) /\ EmpoweredTo_(a, deprivingSomeoneOf_(life))))","(∀h (Human(h) ⇒ Has_(h, theRightTo_(living))) ∧ ¬∃a (Authority(a) ∧ EmpoweredTo_(a, deprivingSomeoneOf_(life))))"
+"120","Argument 1","Premise","1","what criminals cause to the society, specifically to the victims, is indeed significantly offensive","OffensiveHow_(impactOf_On_(criminals, society), significantly) /\ OffensiveHow_(impactOf_On_(criminals, victimsOf_(criminals)), significantly)","(OffensiveHow_(impactOf_On_(criminals, society), significantly) ∧ OffensiveHow_(impactOf_On_(criminals, victimsOf_(criminals)), significantly))"
+"120","Argument 1","Premise","2","they are humans and their lives need to be valued","\forall c (Criminal(c) => Human(c) /\ NeedsToBe_(lifeOf_(c), valued))","∀c (Criminal(c) ⇒ (Human(c) ∧ NeedsToBe_(lifeOf_(c), valued)))"
+"120","Argument 1","Premise","3","execution does not resolve the consequences of crime","\forall c, a (Crime(c) /\ AuthorOf_(a, c) => \not(Resolves_(executionOf_(a), consequencesOf_(c))))","∀c ∀a ((Crime(c) ∧ AuthorOf_(a, c)) ⇒ ¬Resolves_(executionOf_(a), consequencesOf_(c)))"
+"120","Argument 1","Premise","4","it could put the criminal's family through hardship while the pain of the victim's kin is never to be consoled","\forall c, v, a (
+    Crime(c) /\ VictimOf_(v, c) /\ AuthorOf_(a, c)
+    => CouldDo_(executionOf_(a), putting_Through_(familyOf_(a), hardship))
+        /\
+        \not(\exists t (Time(t) /\ After_(t, timeOf_(c)) /\ ConsoledWhen_(painOf_(kinOf_(v)), t)))
+)
+","∀c ∀v ∀a ((Crime(c) ∧ (VictimOf_(v, c) ∧ AuthorOf_(a, c))) ⇒ (CouldDo_(executionOf_(a), putting_Through_(familyOf_(a), hardship)) ∧ ¬∃t (Time(t) ∧ (After_(t, timeOf_(c)) ∧ ConsoledWhen_(painOf_(kinOf_(v)), t)))))"
+"120","Argument 2","Claim","1","capital punishment is certainly not the only option to control the amount of crimes, life imprisonment is just as effective by detaining the criminals in prison for the rest of their lives","\causality{
+    \forall p, s (Person(p) /\ Sentence(s) /\ OfType_(s, lifeImprisonment) /\ Serving_(p, s)
+    => \forall t (
+            Time(t) /\ After_(t, applicationOf_(s))
+            => DetainedInA_When_(p, prison, t))
+        )
+}{
+    AlternativeTo_For_(lifeImprisonment, capitalPunishment, controlling_(amountOf_(crimes)))
+        /\
+    As_As_In_(lifeImprisonment, effective, capitalPunishment, controlling_(amountOf_(crimes)))
+}
+","(∀p ∀s ((Person(p) ∧ (Sentence(s) ∧ (OfType_(s, lifeImprisonment) ∧ Serving_(p, s)))) ⇒ ∀t ((Time(t) ∧ After_(t, applicationOf_(s))) ⇒ DetainedInA_When_(p, prison, t))) ∧ (∀p ∀s ((Person(p) ∧ (Sentence(s) ∧ (OfType_(s, lifeImprisonment) ∧ Serving_(p, s)))) ⇒ ∀t ((Time(t) ∧ After_(t, applicationOf_(s))) ⇒ DetainedInA_When_(p, prison, t))) ⇒ (AlternativeTo_For_(lifeImprisonment, capitalPunishment, controlling_(amountOf_(crimes))) ∧ As_As_In_(lifeImprisonment, effective, capitalPunishment, controlling_(amountOf_(crimes))))))"
+"120","Argument 2","Premise","1","in terms of punishment, living a miserable life with restriction to the world outside and sustaining the feeling of guilt every day in a dark bounded room are much more obsessing than being killed right away","\most{p}{Person(p)}{
+    \nested{F}{
+        Serving_(p, lifeImprisonment) => 
+            Miserable(lifeOf_(p)) /\ DeniedFrom_(p, goingOutside)
+            /\ \forall d (Day(d) =>
+                    \exists r (Room(r) /\ Bounded(r) /\ Dark(r)
+                        /\ Sustains_When_In_(p, feelingOf_(guilt), d, r))
+            )
+    }{
+        \causality{
+            Imagines_(p, F)
+        }{
+            More_Than_(lifeImprisonment, obsessing, deathPenalty)
+        }
+    }
+}
+","∀*A ∀*S ((∀p (*BelongsTo_(p, *A) ⇔ Person(p)) ∧ ∀p ((*BelongsTo_(p, *A) ∧ (Imagines_(p, *factThat_(*_implies_(_Serving_(p, lifeImprisonment), *_and_(_Miserable(lifeOf_(p)), *_and_(_DeniedFrom_(p, goingOutside), *forall__(""#v:d"", *_implies_(_Day(*varOf_(""#v:d"")), *exists__(""#v:r"", *_and_(_Room(*varOf_(""#v:r"")), *_and_(_Bounded(*varOf_(""#v:r"")), *_and_(_Dark(*varOf_(""#v:r"")), _Sustains_When_In_(p, feelingOf_(guilt), *varOf_(""#v:d""), *varOf_(""#v:r""))))))))))))) ∧ (Imagines_(p, *factThat_(*_implies_(_Serving_(p, lifeImprisonment), *_and_(_Miserable(lifeOf_(p)), *_and_(_DeniedFrom_(p, goingOutside), *forall__(""#v:d"", *_implies_(_Day(*varOf_(""#v:d"")), *exists__(""#v:r"", *_and_(_Room(*varOf_(""#v:r"")), *_and_(_Bounded(*varOf_(""#v:r"")), *_and_(_Dark(*varOf_(""#v:r"")), _Sustains_When_In_(p, feelingOf_(guilt), *varOf_(""#v:d""), *varOf_(""#v:r""))))))))))))) ⇒ More_Than_(lifeImprisonment, obsessing, deathPenalty)))) ⇒ *BelongsTo_(p, *S))) ⇒ *Most_(*S, *A))"
+"120","Argument 3","Claim","1","The third reason why the death penalty should be banned is the chance that innocent people are wrongly convicted","\causality{\exists p (Person(p) /\ Innocent(p) /\ ConvictedHow_(p, wrongly))}{\oughttobe{Banned(deathPenalty)}}
+","(∃p (Person(p) ∧ (Innocent(p) ∧ ConvictedHow_(p, wrongly))) ∧ (∃p (Person(p) ∧ (Innocent(p) ∧ ConvictedHow_(p, wrongly))) ⇒ *OughtToBe(_Banned(deathPenalty))))"
+"120","Argument 3","Premise","1","Juries are also humans, they may lack of discretion","\causality{\forall j (Juror(j) => Human(j))}{\exists j (Juror(j) /\ LackingOf_(j, discretion))}","(∀j (Juror(j) ⇒ Human(j)) ∧ (∀j (Juror(j) ⇒ Human(j)) ⇒ ∃j (Juror(j) ∧ LackingOf_(j, discretion))))"
+"120","Argument 3","Premise","2","many people are executed for the crime they did not commit, which leads to a question of fairness in judicial system","\nested{F}{
+    \many{p}{Person(p)}{\exists c (Crime(c) /\ \not(Commited_(p, c)) /\ ExecutedFor_(p, c))}
+}{
+    \causality{*IsTrue(F)}{LeadsToAQuestionOf_In_(F, fairness, judicialSystem)}
+}
+","(∀*A ∀*S ((∀p (*BelongsTo_(p, *A) ⇔ Person(p)) ∧ ∀p ((*BelongsTo_(p, *A) ∧ ∃c (Crime(c) ∧ (¬Commited_(p, c) ∧ ExecutedFor_(p, c)))) ⇒ *BelongsTo_(p, *S))) ⇒ *Many_(*S, *A)) ∧ (∀*A ∀*S ((∀p (*BelongsTo_(p, *A) ⇔ Person(p)) ∧ ∀p ((*BelongsTo_(p, *A) ∧ ∃c (Crime(c) ∧ (¬Commited_(p, c) ∧ ExecutedFor_(p, c)))) ⇒ *BelongsTo_(p, *S))) ⇒ *Many_(*S, *A)) ⇒ LeadsToAQuestionOf_In_(*factThat_(*forall__(""#v:*A"", *forall__(""#v:*S"", *_implies_(*_and_(*forall__(""#v:p"", *_iff_(_*BelongsTo_(*varOf_(""#v:p""), *varOf_(""#v:*A"")), _Person(*varOf_(""#v:p"")))), *forall__(""#v:p"", *_implies_(*_and_(_*BelongsTo_(*varOf_(""#v:p""), *varOf_(""#v:*A"")), *exists__(""#v:c"", *_and_(_Crime(*varOf_(""#v:c"")), *_and_(*not_(_Commited_(*varOf_(""#v:p""), *varOf_(""#v:c""))), _ExecutedFor_(*varOf_(""#v:p""), *varOf_(""#v:c"")))))), _*BelongsTo_(*varOf_(""#v:p""), *varOf_(""#v:*S""))))), _*Many_(*varOf_(""#v:*S""), *varOf_(""#v:*A"")))))), fairness, judicialSystem)))"
+"120","Conclusion","Claim","1","capital punishment presents an extreme warning to the community","\exists w (Warning(w) /\ Extreme(w) /\ Presents_To_(capitalPunishment, w, community))","∃w (Warning(w) ∧ (Extreme(w) ∧ Presents_To_(capitalPunishment, w, community)))"
+"120","Conclusion","MajorClaim","1","it is absurd and inhumane","Absurd(capitalPunishment) /\ \not(Humane(capitalPunishment))","(Absurd(capitalPunishment) ∧ ¬Humane(capitalPunishment))"
+"120","Conclusion","Claim","2","it can be replaced by a life sentence","CanBe_(capitalPunishment, replacedBy_(lifeSentence))","CanBe_(capitalPunishment, replacedBy_(lifeSentence))"
+"154","Introduction","MajorClaim","1","I prefer to live with a roommate","Prefers_To_(me, livingAlone, livingWithA_(roommate))","Prefers_To_(me, livingAlone, livingWithA_(roommate))"
+"154","Introduction","Claim","1","it saves me money, enables me to socialize, and allows me to get help","Saves_For_(livingWithA_(roommate), money, me)
+/\ Enables_To_(livingWithA_(roommate), me, socialising)
+/\ Allows_To_(livingWithA_(roommate), me, gettingHelp)
+","(Saves_For_(livingWithA_(roommate), money, me) ∧ (Enables_To_(livingWithA_(roommate), me, socialising) ∧ Allows_To_(livingWithA_(roommate), me, gettingHelp)))"
+"154","Argument 1","Claim","1","Living with a roommate saves me a lot of money","Saves_For_(livingWithA_(roommate), money, me)","Saves_For_(livingWithA_(roommate), money, me)"
+"154","Argument 1","Premise","1","If you have roommates, you can split the rent and utilities among them","\forall p (
+    Person(p) /\ \exists r RoommateOf_(r, p)
+    => (Can_(p, splitting_Among_(rent, roommatesOf_(p)))
+        /\ Can_(p, splitting_Among_(utilities, roommatesOf_(p))))
+)
+","∀p ((Person(p) ∧ ∃r RoommateOf_(r, p)) ⇒ (Can_(p, splitting_Among_(rent, roommatesOf_(p))) ∧ Can_(p, splitting_Among_(utilities, roommatesOf_(p)))))"
+"154","Argument 1","Premise","2","you can get more for less","\forall p (Person(p) => Allows_To_(splitting_Among_(rent, roommatesOf_(p)), p,  gettingMoreForLess))","∀p (Person(p) ⇒ Allows_To_(splitting_Among_(rent, roommatesOf_(p)), p, gettingMoreForLess))"
+"154","Argument 1","Premise","3","last year, I shared a room off-campus with my friend, and we decided to split the rent and heating bills into half: I was able to save about fifty dollars for heating, and two hundred dollars for rent monthly","\exists r, p (
+    FriendOf_When_(friend#1, me, p)
+    /\ Room(r) /\ OffCampus(r)
+    /\ TimePeriod(p) /\ LongerThan_(p, _month(1)) /\ WasLastYear(p)
+    /\ SharedRoom_With_When_(me, r, friend#1, p)
+    /\ \forall m (
+            Month(m) /\ DuringPeriod_(m, p)
+            =>
+                \causality{
+                    Split_InHalfWith_(me, rentOf_During_(r, m), friend#1)
+                }{
+                    Saved_During_(me, _dollars(200), m)
+                }
+                    /\
+                \causality{
+                    Split_InHalfWith_(me, heatingBillFor_During_(r, m), friend#1)
+                }{
+                    Saved_During_(me, _dollars(50), m)
+                }
+    )
+)
+","∃r ∃p (FriendOf_When_(friend#1, me, p) ∧ (Room(r) ∧ (OffCampus(r) ∧ (TimePeriod(p) ∧ (LongerThan_(p, _month(1)) ∧ (WasLastYear(p) ∧ (SharedRoom_With_When_(me, r, friend#1, p) ∧ ∀m ((Month(m) ∧ DuringPeriod_(m, p)) ⇒ ((Split_InHalfWith_(me, rentOf_During_(r, m), friend#1) ∧ (Split_InHalfWith_(me, rentOf_During_(r, m), friend#1) ⇒ Saved_During_(me, _dollars(200), m))) ∧ (Split_InHalfWith_(me, heatingBillFor_During_(r, m), friend#1) ∧ (Split_InHalfWith_(me, heatingBillFor_During_(r, m), friend#1) ⇒ Saved_During_(me, _dollars(50), m))))))))))))"
+"154","Argument 1","Premise","4","I was able to save a lot of money by sharing wasted heating and rooms with my friend and splitting the bills","\causality{
+    \exists h (Heating(h) /\ Wasted(h) /\ Shared_With_(me, h, friend#1))
+    /\ \exists b (Bill(b) /\ Split_With_(me, b, friend#1))
+}{
+    \exists m (LotOfMoney(m) /\ Saved_(me, m))
+}
+","((∃h (Heating(h) ∧ (Wasted(h) ∧ Shared_With_(me, h, friend#1))) ∧ ∃b (Bill(b) ∧ Split_With_(me, b, friend#1))) ∧ ((∃h (Heating(h) ∧ (Wasted(h) ∧ Shared_With_(me, h, friend#1))) ∧ ∃b (Bill(b) ∧ Split_With_(me, b, friend#1))) ⇒ ∃m (LotOfMoney(m) ∧ Saved_(me, m))))"
+"154","Argument 2","Claim","1","living with a roommate also enables me to socialize more easily","Enables_To_More_(livingWithA_(roommate), me, socialising, easily)","Enables_To_More_(livingWithA_(roommate), me, socialising, easily)"
+"154","Argument 2","Premise","1","It is always easier to socialize when you have a lot of people around you","\forall p (Person(p) =>
+    \nested{F}{
+            \many{x}{Person(x)}{IsAround_(x, p)}
+        }{
+            EasierFor_If_(socialising, p, F)
+        }
+    )
+","∀p (Person(p) ⇒ EasierFor_If_(socialising, p, *factThat_(*forall__(""#v:*A"", *forall__(""#v:*S"", *_implies_(*_and_(*forall__(""#v:x"", *_iff_(_*BelongsTo_(*varOf_(""#v:x""), *varOf_(""#v:*A"")), _Person(*varOf_(""#v:x"")))), *forall__(""#v:x"", *_implies_(*_and_(_*BelongsTo_(*varOf_(""#v:x""), *varOf_(""#v:*A"")), _IsAround_(*varOf_(""#v:x""), p)), _*BelongsTo_(*varOf_(""#v:x""), *varOf_(""#v:*S""))))), _*Many_(*varOf_(""#v:*S""), *varOf_(""#v:*A""))))))))"
+"154","Argument 2","Premise","2","You can invite your roommates' friends over to your room and have fun together","\forall p (
+    Person(p) /\ \exists r RoommateOf_(r, p)
+    =>
+        \forall r, f (
+            RoommateOf_(r, p) /\ FriendOf_(f, r)
+            => (Can_(p, inviting_To_(f, roomOf_(p)))
+                /\ Can_(p, havingFunWith_And_(r, f)))
+        )
+)
+","∀p ((Person(p) ∧ ∃r RoommateOf_(r, p)) ⇒ ∀r ∀f ((RoommateOf_(r, p) ∧ FriendOf_(f, r)) ⇒ (Can_(p, inviting_To_(f, roomOf_(p))) ∧ Can_(p, havingFunWith_And_(r, f)))))"
+"154","Argument 2","Premise","3","one night, my roommate, Millan, brought his friends along","Night(night#1)
+/\ RoommateOf_When_(millan#1, me, night#1)
+/\ \forall x (*BelongsTo_(x, group#1) => FriendOf_When_(x, millan#1, night#1))
+/\ Brought_At_When_(millan#1, group#1, roomOf_When_(me, night#1), night#1)
+","(Night(night#1) ∧ (RoommateOf_When_(millan#1, me, night#1) ∧ (∀x (*BelongsTo_(x, group#1) ⇒ FriendOf_When_(x, millan#1, night#1)) ∧ Brought_At_When_(millan#1, group#1, roomOf_When_(me, night#1), night#1))))"
+"154","Argument 2","Premise","4","Even though his friends and I were total strangers to each other, we quickly got to know each other","\forall f (
+    *BelongsTo_(f, group#1) =>
+            \forall t (Time(t) /\ Before_(t, night#1) => TotalStrangerTo_When_(f, me, t) /\ TotalStrangerTo_When_(f, me, t))
+            /\ GotToKnow_When_How_(me, f, night#1, quickly)
+            /\ GotToKnow_When_How_(f, me, night#1, quickly)
+)
+","∀f (*BelongsTo_(f, group#1) ⇒ (∀t ((Time(t) ∧ Before_(t, night#1)) ⇒ (TotalStrangerTo_When_(f, me, t) ∧ TotalStrangerTo_When_(f, me, t))) ∧ (GotToKnow_When_How_(me, f, night#1, quickly) ∧ GotToKnow_When_How_(f, me, night#1, quickly))))"
+"154","Argument 2","Premise","5","We soon found out that everyone loved playing video games","\nested{F}{
+    \forall p ((*BelongsTo_(p, group#1) \/ Is_(p, me)) => Loved_When_(p, playing_(videoGames), night#1))
+}{
+    *IsTrue(F) /\ \forall p ((*BelongsTo_(p, group#1) \/ Is_(p, me)) => FoundOut_When_How_(p, F, night#1, soon))
+}
+","(∀p ((*BelongsTo_(p, group#1) ∨ Is_(p, me)) ⇒ Loved_When_(p, playing_(videoGames), night#1)) ∧ ∀p ((*BelongsTo_(p, group#1) ∨ Is_(p, me)) ⇒ FoundOut_When_How_(p, *factThat_(*forall__(""#v:p"", *_implies_(*_or_(_*BelongsTo_(*varOf_(""#v:p""), group#1), _Is_(*varOf_(""#v:p""), me)), _Loved_When_(*varOf_(""#v:p""), playing_(videoGames), night#1)))), night#1, soon)))"
+"154","Argument 2","Premise","6","We played a video game called 'Halo' together all night, and became good friends","VideoGame(halo) /\ \letset{S}{x}{*BelongsTo_(x, group#1) \/ Is_(x, me)}{PlayedTogetherTo_DuringTheWhole_(S, halo, night#1)}","(VideoGame(halo) ∧ ∀S (∀x (*BelongsTo_(x, S) ⇔ (*BelongsTo_(x, group#1) ∨ Is_(x, me))) ⇒ PlayedTogetherTo_DuringTheWhole_(S, halo, night#1)))"
+"154","Argument 2","Premise","7","Living with a roommate made socializing much easier for me","Made_EasierFor_How_(livingWithA_(roommate), socialising, me, much)","Made_EasierFor_How_(livingWithA_(roommate), socialising, me, much)"
+"154","Argument 3","Claim","1","living with a roommate allows me to get help","Allows_To_(livingWithA_(roommate), me, gettingHelp)","Allows_To_(livingWithA_(roommate), me, gettingHelp)"
+"154","Argument 3","Premise","1","It often is the case that your roommates have the skills or knowledge you need","\forall p (Person(p) =>
+    \many{t}{Time(t) /\ \exists r RooomateOf_When_(r, p, t)}{
+        \forall x (
+            (Skill(x) \/ Knowledge(x)) /\ Needs_When_(p, x, t)
+            => \exists r (RoommateOf_When_(r, p, t) /\ Has_When_(r, x, t))
+        )
+    }
+)
+","∀p (Person(p) ⇒ ∀*A ∀*S ((∀t (*BelongsTo_(t, *A) ⇔ (Time(t) ∧ ∃r RooomateOf_When_(r, p, t))) ∧ ∀t ((*BelongsTo_(t, *A) ∧ ∀x (((Skill(x) ∨ Knowledge(x)) ∧ Needs_When_(p, x, t)) ⇒ ∃r (RoommateOf_When_(r, p, t) ∧ Has_When_(r, x, t)))) ⇒ *BelongsTo_(t, *S))) ⇒ *Many_(*S, *A)))"
+"154","Argument 3","Premise","2","When you run into a problem, you can ask your roommates if they can help","\forall p, r, t, x (
+    Person(p)
+    /\ Problem(x)
+    /\ Time(t)
+    /\ RooomateOf_When_(r, p, t)
+    /\ RunsInto_When_(p, x, t)
+    => Can_When_(p, asking_To_(r, helping_With_(p, x)), t)
+)
+","∀p ∀r ∀t ∀x ((Person(p) ∧ (Problem(x) ∧ (Time(t) ∧ (RooomateOf_When_(r, p, t) ∧ RunsInto_When_(p, x, t))))) ⇒ Can_When_(p, asking_To_(r, helping_With_(p, x)), t))"
+"154","Argument 3","Premise","3","Some of them may have something to offer","\exists p, r, t, x (Person(p) /\ Time(t) /\ RooomateOf_When_(r, p, t) /\ Problem(x) /\ RunsInto_When_(p, x, t) /\ AbleTo_When_(r, helping_With_(p, x), t))","∃p ∃r ∃t ∃x (Person(p) ∧ (Time(t) ∧ (RooomateOf_When_(r, p, t) ∧ (Problem(x) ∧ (RunsInto_When_(p, x, t) ∧ AbleTo_When_(r, helping_With_(p, x), t))))))"
+"154","Argument 3","Premise","4","when my computer mysteriously broke down, I dialed up the manufacturer and asked for help","ComputerOf_When_(computer#1, me, time#1)
+/\ BrokeDownWhen_How_(computer#1, time#1, mysteriously)
+/\ Dialed_When_(me, manufactererOf_(computer#1), time#1)
+/\ Asked_ForHelpWhen_(me, manufactererOf_(computer#1), time#1)
+","(ComputerOf_When_(computer#1, me, time#1) ∧ (BrokeDownWhen_How_(computer#1, time#1, mysteriously) ∧ (Dialed_When_(me, manufactererOf_(computer#1), time#1) ∧ Asked_ForHelpWhen_(me, manufactererOf_(computer#1), time#1))))"
+"154","Argument 3","Premise","5","They failed to give me any useful solutions","\not \exists s (Solution(s) /\ Useful(s) /\ Gave_To_When_(manufactererOf_(computer#1), s, me, time#1))","¬∃s (Solution(s) ∧ (Useful(s) ∧ Gave_To_When_(manufactererOf_(computer#1), s, me, time#1)))"
+"154","Argument 3","Premise","6","To my surprise, one of my roommates noticed my problems and offered to help","RoommateOf_When_(me, roommate#1, time#1)
+/\ \nested{F}{
+        Noticed_(roommate#1, problemsOf_With_When_(me, computer#1, time#1))
+        /\ OfferedTo_When_(roommate#1, helpingWith_(problemsOf_With_When_(me, computer#1, time#1)), time#1)
+    }{
+        *IsTrue(F) /\ Suprised_When_(F, me, time#1)
+    }
+","(RoommateOf_When_(me, roommate#1, time#1) ∧ ((Noticed_(roommate#1, problemsOf_With_When_(me, computer#1, time#1)) ∧ OfferedTo_When_(roommate#1, helpingWith_(problemsOf_With_When_(me, computer#1, time#1)), time#1)) ∧ Suprised_When_(*factThat_(*_and_(_Noticed_(roommate#1, problemsOf_With_When_(me, computer#1, time#1)), _OfferedTo_When_(roommate#1, helpingWith_(problemsOf_With_When_(me, computer#1, time#1)), time#1))), me, time#1)))"
+"154","Argument 3","Premise","7","He was very good with computers, and he managed to fix the problem quickly","GoodWith_How_When_(roommate#1, computers, very, time#1) /\ ManagedTo_How_When_(roommate#1, fixing_(problemsOf_With_When_(me, computer#1, time#1)), quickly, time#1)","(GoodWith_How_When_(roommate#1, computers, very, time#1) ∧ ManagedTo_How_When_(roommate#1, fixing_(problemsOf_With_When_(me, computer#1, time#1)), quickly, time#1))"
+"154","Conclusion","Claim","1","many people decide to live alone for various reasons","\many{x}{Person(x)}{DecidesTo_(x, livingAlone)}
+/\ \several{r}{\exists x (Person(x) /\ DecidesTo_(x, livingAlone) /\ ReasonWhy_DecidesTo_(r, x, livingAlone))}
+","(∀*A ∀*S ((∀x (*BelongsTo_(x, *A) ⇔ Person(x)) ∧ ∀x ((*BelongsTo_(x, *A) ∧ DecidesTo_(x, livingAlone)) ⇒ *BelongsTo_(x, *S))) ⇒ *Many_(*S, *A)) ∧ ∃*r ∃*r* ((∃x (Person(x) ∧ (DecidesTo_(x, livingAlone) ∧ ReasonWhy_DecidesTo_(*r, x, livingAlone))) ∧ ∃x (Person(x) ∧ (DecidesTo_(x, livingAlone) ∧ ReasonWhy_DecidesTo_(*r*, x, livingAlone)))) ∧ ¬(*r = *r*)))"
+"154","Conclusion","MajorClaim","1","I prefer to live with a roommate, and I always will","Prefers_To_When_(me, livingAlone, livingWithA_(roommate), now)
+/\ \forall t (Time(t) /\ After_(t, now) => Prefers_To_When_(me, livingAlone, livingWithA_(roommate), t))
+","(Prefers_To_When_(me, livingAlone, livingWithA_(roommate), now) ∧ ∀t ((Time(t) ∧ After_(t, now)) ⇒ Prefers_To_When_(me, livingAlone, livingWithA_(roommate), t)))"
+"154","Conclusion","Claim","2","it offers me many advantages, such as less spending, more socializing, and more help","\many{a}{Advantage(a)}{OfferedBy_To_(a, livingWithA_(roommate), me)}
+    /\
+Advantage(_less(spending)) /\ OfferedBy_To_(_less(spending), livingWithA_(roommate), me)
+    /\
+Advantage(_more(socialising)) /\ OfferedBy_To_(_more(socialising), livingWithA_(roommate), me)
+    /\
+Advantage(_more(help)) /\ OfferedBy_To_(_more(help), livingWithA_(roommate), me)
+","(∀*A ∀*S ((∀a (*BelongsTo_(a, *A) ⇔ Advantage(a)) ∧ ∀a ((*BelongsTo_(a, *A) ∧ OfferedBy_To_(a, livingWithA_(roommate), me)) ⇒ *BelongsTo_(a, *S))) ⇒ *Many_(*S, *A)) ∧ (Advantage(_less(spending)) ∧ (OfferedBy_To_(_less(spending), livingWithA_(roommate), me) ∧ (Advantage(_more(socialising)) ∧ (OfferedBy_To_(_more(socialising), livingWithA_(roommate), me) ∧ (Advantage(_more(help)) ∧ OfferedBy_To_(_more(help), livingWithA_(roommate), me)))))))"
+"034","Introduction","MajorClaim","1","student have to be forced to study at school","\forall c (Student(c) => \oughttobe{ForcedTo_(c, studyingAt_(school))})","∀c (Student(c) ⇒ *OughtToBe(_ForcedTo_(c, studyingAt_(school))))"
+"034","Argument 1","Premise","1","schools offer to students a good environment with experienced professors and high quality programs for studying","\nested{F}{
+    \forall s, x (
+        School(s) /\ Student(x)
+        => (
+            GoodEnvironmentFor_(s, x) 
+            /\ \exists p (
+                Professor(p)
+                /\ ExperiencedAs_(p, professor)
+                /\ TeachesAt_(p, s)
+            )
+            /\ \exists p (
+                    Program(p) /\ OfferedBy_(p, s) /\ HighQualityFor_(p, studying)
+                )
+            )
+    )
+}{
+    *IsTrue(F) /\ Is_(F, fact#1)
+}
+","(∀s ∀x ((School(s) ∧ Student(x)) ⇒ (GoodEnvironmentFor_(s, x) ∧ (∃p (Professor(p) ∧ (ExperiencedAs_(p, professor) ∧ TeachesAt_(p, s))) ∧ ∃p (Program(p) ∧ (OfferedBy_(p, s) ∧ HighQualityFor_(p, studying)))))) ∧ Is_(*factThat_(*forall__(""#v:s"", *forall__(""#v:x"", *_implies_(*_and_(_School(*varOf_(""#v:s"")), _Student(*varOf_(""#v:x""))), *_and_(_GoodEnvironmentFor_(*varOf_(""#v:s""), *varOf_(""#v:x"")), *_and_(*exists__(""#v:p"", *_and_(_Professor(*varOf_(""#v:p"")), *_and_(_ExperiencedAs_(*varOf_(""#v:p""), professor), _TeachesAt_(*varOf_(""#v:p""), *varOf_(""#v:s""))))), *exists__(""#v:p"", *_and_(_Program(*varOf_(""#v:p"")), *_and_(_OfferedBy_(*varOf_(""#v:p""), *varOf_(""#v:s"")), _HighQualityFor_(*varOf_(""#v:p""), studying)))))))))), fact#1))"
+"034","Argument 1","Premise","2","It creates the best conditions for students education and can force them to focus on their school work instead of wasting their time to do useless things","\forall c (Child(c) => CreatesTheBest_For_(fact#1, condition, educationOf_(c)))
+/\
+\exists c (Child(c) /\ Forces_To_InsteadOf_(fact#1, c, focusingOn_(schoolWorkOf_(c)), wasting_To_(time, doing_(uselessThings))))
+","(∀c (Child(c) ⇒ CreatesTheBest_For_(fact#1, condition, educationOf_(c))) ∧ ∃c (Child(c) ∧ Forces_To_InsteadOf_(fact#1, c, focusingOn_(schoolWorkOf_(c)), wasting_To_(time, doing_(uselessThings)))))"
+"034","Argument 1","Premise","3","schools provide lots of academic knowledge to students","\forall s, x (School(s) /\ Student(x) /\ Attends_(s, x) => \many{k}{Knowledge(k) /\ Academic(k)}{Provides_To_(s, k, x)})","∀s ∀x ((School(s) ∧ (Student(x) ∧ Attends_(s, x))) ⇒ ∀*A ∀*S ((∀k (*BelongsTo_(k, *A) ⇔ (Knowledge(k) ∧ Academic(k))) ∧ ∀k ((*BelongsTo_(k, *A) ∧ Provides_To_(s, k, x)) ⇒ *BelongsTo_(k, *S))) ⇒ *Many_(*S, *A)))"
+"034","Argument 1","Premise","4","Students may learn professional skills, expand their understandings and gain experiences","\forall s (School(s) => (\exists x, p (Student(x) /\ ProfessionalSkill(p) /\ Learns_At_(x, p, s)) /\ \exists x (Student(x) /\ Expands_At_(x, understandingsOf_(x), s)) /\ \exists x, e (Student(x) /\ Experience(e) /\ Gains_At_(x, e, s))))","∀s (School(s) ⇒ (∃x ∃p (Student(x) ∧ (ProfessionalSkill(p) ∧ Learns_At_(x, p, s))) ∧ (∃x (Student(x) ∧ Expands_At_(x, understandingsOf_(x), s)) ∧ ∃x ∃e (Student(x) ∧ (Experience(e) ∧ Gains_At_(x, e, s))))))"
+"034","Argument 1","Claim","1","they have more opprotunities to find a job and to be successful in the future","\forall c (Child(c) => \letset{S}{o}{OpportunityFor_To_(o, c, findingA_(job))}{LargerIf_Does_(S, c, studyingAt_(school))} /\ \letset{S}{o}{OpportunityFor_To_(o, c, being_InTheFuture(successful))}{LargerIf_Does_(S, c, studyingAt_(school))})","∀c (Child(c) ⇒ (∀S (∀o (*BelongsTo_(o, S) ⇔ OpportunityFor_To_(o, c, findingA_(job))) ⇒ LargerIf_Does_(S, c, studyingAt_(school))) ∧ ∀S (∀o (*BelongsTo_(o, S) ⇔ OpportunityFor_To_(o, c, being_InTheFuture(successful))) ⇒ LargerIf_Does_(S, c, studyingAt_(school)))))"
+"034","Argument 1","Premise","5","employer always prefer to hire an employee of high degree who have professional skills","\forall e, p (Employer(e) /\ Person(p) /\ Hiring_(e, p) => \nested{F}{OfHighDegree(p) /\ \exists s (Skill(s) /\ Professional(s) /\ HasSkill_(p, s))}{PrefersIf_(e, F)})","∀e ∀p ((Employer(e) ∧ (Person(p) ∧ Hiring_(e, p))) ⇒ PrefersIf_(e, *factThat_(*_and_(_OfHighDegree(p), *exists__(""#v:s"", *_and_(_Skill(*varOf_(""#v:s"")), *_and_(_Professional(*varOf_(""#v:s"")), _HasSkill_(p, *varOf_(""#v:s"")))))))))"
+"034","Argument 2","Claim","1","children should interrupt their school work and get a job","∀c (Child(c) /\ GoesTo_(c, school) /\ \not(\exists j (Job(j) /\ HasJob_(c, j))) => \oughttobe{Interrupts_(c, schoolWorkOf_(c)) /\ \exists j (Job(j) /\ GetsJob_(c, j))})","∀c ((Child(c) ∧ (GoesTo_(c, school) ∧ ¬∃j (Job(j) ∧ HasJob_(c, j)))) ⇒ *OughtToBe(*_and_(_Interrupts_(c, schoolWorkOf_(c)), *exists__(""#v:j"", *_and_(_Job(*varOf_(""#v:j"")), _GetsJob_(c, *varOf_(""#v:j"")))))))"
+"034","Argument 2","Premise","1","Whether children can learn a lot at school","\exists c (Child(c) /\ \many{t}{Thing(t)}{Learned_At_(c, t, school)})","∃c (Child(c) ∧ ∀*A ∀*S ((∀t (*BelongsTo_(t, *A) ⇔ Thing(t)) ∧ ∀t ((*BelongsTo_(t, *A) ∧ Learned_At_(c, t, school)) ⇒ *BelongsTo_(t, *S))) ⇒ *Many_(*S, *A)))"
+"034","Argument 2","Premise","2","there are many subjects that will be of little value to them in the future","\forall c (Child(c) => \many{s}{Subject(s) /\ Learned_At_(c, s, school)}{Little(valueOf_InFutureFor_(s, c))})","∀c (Child(c) ⇒ ∀*A ∀*S ((∀s (*BelongsTo_(s, *A) ⇔ (Subject(s) ∧ Learned_At_(c, s, school))) ∧ ∀s ((*BelongsTo_(s, *A) ∧ Little(valueOf_InFutureFor_(s, c))) ⇒ *BelongsTo_(s, *S))) ⇒ *Many_(*S, *A)))"
+"034","Argument 2","Premise","3","children can learn social skills when they have a job","\exists c (Child(c) /\ \exists j (Job(j) /\ HasJob_(c, j)) /\ \exists s (Skill(s) /\ Social(s) /\ Learns_(c, s)))","∃c (Child(c) ∧ (∃j (Job(j) ∧ HasJob_(c, j)) ∧ ∃s (Skill(s) ∧ (Social(s) ∧ Learns_(c, s)))))"
+"034","Argument 2","Premise","4","They can get more experiences that can not be obtained at school","\exists c (Child(c) /\ \exists j (Job(j) /\ HasJob_(c, j)) /\ ∃e (Experience(e) ∧ Gets_(c, e) ∧ ¬(\exists x (Child(x) /\ Obtains_At_(x, e, school)))))","∃c (Child(c) ∧ (∃j (Job(j) ∧ HasJob_(c, j)) ∧ ∃e (Experience(e) ∧ (Gets_(c, e) ∧ ¬∃x (Child(x) ∧ Obtains_At_(x, e, school))))))"
+"034","Argument 2","Premise","5","Working helps children be more independent and teach them to esteem and manage the money that they've earned","∀c (Child(c) /\ \exists j (Job(j) /\ HasJob_(c, j)) => Helps_ToBecomeMore_(working, c, independent) ∧ Teaches_To_(working, c, managing_(moneyEarnedBy_(c))))","∀c ((Child(c) ∧ ∃j (Job(j) ∧ HasJob_(c, j))) ⇒ (Helps_ToBecomeMore_(working, c, independent) ∧ Teaches_To_(working, c, managing_(moneyEarnedBy_(c)))))"
+"034","Conclusion","MajorClaim","1","students should study at school","\forall c (Child(c) => \oughttobe{StudiesAt_(c, school)})","∀c (Child(c) ⇒ *OughtToBe(_StudiesAt_(c, school)))"
+"034","Conclusion","Claim","1","there are some advantages of leaving school to find a job","\exists a (AdvantageOf_(a, leaving_To_(school, findingA_(job))))","∃a AdvantageOf_(a, leaving_To_(school, findingA_(job)))"
+"034","Conclusion","Premise","1","studying at school is always the best choice for children's future","\forall c (Child(c) => BestChoiceFor_(studyingAt_(school), futureOf_(c)))","∀c (Child(c) ⇒ BestChoiceFor_(studyingAt_(school), futureOf_(c)))"
+"034","Conclusion","Premise","2","There are many ways that can train children to learn independent and social skills instead of getting a job","\forall c (Child(c) => \forall s ((Skill(s) /\ Social(s)) \/ Is_(s, independance) => \many{w}{Way(w)}{Trains_To_(w, c, learning_(s)) /\ \not(Involves_(w, gettingA_(job)))} ))","∀c (Child(c) ⇒ ∀s (((Skill(s) ∧ Social(s)) ∨ Is_(s, independance)) ⇒ ∀*A ∀*S ((∀w (*BelongsTo_(w, *A) ⇔ Way(w)) ∧ ∀w ((*BelongsTo_(w, *A) ∧ (Trains_To_(w, c, learning_(s)) ∧ ¬Involves_(w, gettingA_(job)))) ⇒ *BelongsTo_(w, *S))) ⇒ *Many_(*S, *A))))"
+"096","Introduction","MajorClaim","1","the juries should at least know something about the criminals before coming to a conclusion","\forall c, a, j (CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) => \oughttobe{KnowsSomethingAbout_Before_(j, a, comingToAConclusionFor_(c))})","∀c ∀a ∀j ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ Criminal(a)))) ⇒ *OughtToBe(_KnowsSomethingAbout_Before_(j, a, comingToAConclusionFor_(c))))"
+"096","Argument 1","Claim","1","it would be easier for the juries to make a decision if they know about the past information about the criminal","\forall c, a, j (CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) => EasierFor_If_(makingADecision, j, _knowsAbout_(j, pastInformationAbout_(a))))","∀c ∀a ∀j ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ Criminal(a)))) ⇒ EasierFor_If_(makingADecision, j, _knowsAbout_(j, pastInformationAbout_(a))))"
+"096","Argument 1","Premise","1","knowing their background very well will enable the juries to analyze the crime before coming up with a judgment","\forall c, a, j, x (CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) /\ Crime(x) /\ About_(c, x) => Enables_To_Before_(knowing_How_(backgroundOf_(a), veryWell), jury, analysing_(x), comingUpWithA_(judgment)))","∀c ∀a ∀j ∀x ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ (Criminal(a) ∧ (Crime(x) ∧ About_(c, x)))))) ⇒ Enables_To_Before_(knowing_How_(backgroundOf_(a), veryWell), jury, analysing_(x), comingUpWithA_(judgment)))"
+"096","Argument 1","Premise","2","take a person who has not murdered anyone but is suddenly found to be guilty","IsTrue(true)","IsTrue(true)"
+"096","Argument 1","Premise","3","The juries will be able to know weather the individual committed the crime intentionally or due to circumstances by knowing the facts about the person","\forall c, a, j, x (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) /\ Crime(x) /\ About_(c, x)
+    /\ \not \exists t, p (Person(p) /\ Time(t) /\ Before_(t, x) /\ Murdered_When_(a, p, t))
+    => (Knows_(j, factsAbout_(a))  => AbleTo_(j, knowing_(whether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances)))))
+)
+","∀c ∀a ∀j ∀x ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ (Criminal(a) ∧ (Crime(x) ∧ (About_(c, x) ∧ ¬∃t ∃p (Person(p) ∧ (Time(t) ∧ (Before_(t, x) ∧ Murdered_When_(a, p, t)))))))))) ⇒ (Knows_(j, factsAbout_(a)) ⇒ AbleTo_(j, knowing_(whether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances))))))"
+"096","Argument 1","Premise","4","punishment can be given in accordance to the condition","\forall c, a, j, x (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) /\ Crime(x) /\ About_(c, x)
+    /\ \not \exists t, p (Person(p) /\ Time(t) /\ Before_(t, x) /\ Murdered_When_(a, p, t))
+    => (AbleTo_(j, knowingWhether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances))) => CanBe_(punishmentFor_(x), givenHow_(inAccordanceTo_(whether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances))))))
+)
+","∀c ∀a ∀j ∀x ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ (Criminal(a) ∧ (Crime(x) ∧ (About_(c, x) ∧ ¬∃t ∃p (Person(p) ∧ (Time(t) ∧ (Before_(t, x) ∧ Murdered_When_(a, p, t)))))))))) ⇒ (AbleTo_(j, knowingWhether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances))) ⇒ CanBe_(punishmentFor_(x), givenHow_(inAccordanceTo_(whether_Or_(_commited_Why_(c, x, intentionally), _commited_Why_(c, x, dueToCircumstances)))))))"
+"096","Argument 2","Premise","1","a fair trial can be achieved","\forall c, a (CriminalCase(c) /\ AccusedIn_(a, c) /\ Criminal(a) /\ (\forall j (JuryIn_(j, c) => HasAccessTo_(j, pastCriminalRecordOf_(a)))) => CanBe_(c, fair))","∀c ∀a ((CriminalCase(c) ∧ (AccusedIn_(a, c) ∧ (Criminal(a) ∧ ∀j (JuryIn_(j, c) ⇒ HasAccessTo_(j, pastCriminalRecordOf_(a)))))) ⇒ CanBe_(c, fair))"
+"096","Argument 2","Premise","2","juries are a group of people who have no or less knowledge regarding law","\forall c, j (
+    CriminalCase(c) /\ JuryIn_(j, c)
+    => (\not HasSome_(j, knowledgeAbout_(law))
+        \/ HasLess_Than_(j, knowledgeAbout_(law), professionalMembersIn_(c)))
+)
+","∀c ∀j ((CriminalCase(c) ∧ JuryIn_(j, c)) ⇒ (¬HasSome_(j, knowledgeAbout_(law)) ∨ HasLess_Than_(j, knowledgeAbout_(law), professionalMembersIn_(c))))"
+"096","Argument 2","Premise","3","exposing them to the past records of the criminal can give them more room to think rationally and finally put the pieces together in order to produce a more meaningful decision","\forall c, j, a (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ Criminal(a) /\ AccusedIn_(a, j)
+    =>
+        Can_(exposing_To_(j, pastCriminalRecordsOf_(a)), giving_More_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c))))
+        /\ Enables_ToBeMore_(_and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c)), decisionOf_In_(j, c), meaningful)
+)
+","∀c ∀j ∀a ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (Criminal(a) ∧ AccusedIn_(a, j)))) ⇒ (Can_(exposing_To_(j, pastCriminalRecordsOf_(a)), giving_More_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c)))) ∧ Enables_ToBeMore_(_and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c)), decisionOf_In_(j, c), meaningful)))"
+"096","Argument 2","Premise","4","the juries will have a sense of relief that they have come up with better conclusion based on plenty of evidences","\forall c, j, a (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ Criminal(a) /\ AccusedIn_(a, j)
+    /\ HaveBeenExposedTo_(j, pastCriminalRecordsOf_(a))
+    /\ GivenMore_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c)))
+    /\ EnabledToBeMore_(decisionOf_In_(j, c), meaningful)
+    => 
+    \nested{F}{
+        \exists x (ConclusionOf_(x, c) /\ Better(x) /\ BasedOn_(x, plentyOf_(evidence)) /\ CameUpWith_(j, x))
+    }{  
+        WillHave_When_(j, senseOfReliefThat_(F), atTheEndOf_(c))
+    }
+)
+","∀c ∀j ∀a ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (Criminal(a) ∧ (AccusedIn_(a, j) ∧ (HaveBeenExposedTo_(j, pastCriminalRecordsOf_(a)) ∧ (GivenMore_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c))) ∧ EnabledToBeMore_(decisionOf_In_(j, c), meaningful))))))) ⇒ WillHave_When_(j, senseOfReliefThat_(*factThat_(*exists__(""#v:x"", *_and_(_ConclusionOf_(*varOf_(""#v:x""), c), *_and_(_Better(*varOf_(""#v:x"")), *_and_(_BasedOn_(*varOf_(""#v:x""), plentyOf_(evidence)), _CameUpWith_(j, *varOf_(""#v:x"")))))))), atTheEndOf_(c)))"
+"096","Argument 2","Claim","1","the convicted will also receive a fair action","\forall c, j, a (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ Criminal(a) /\ AccusedIn_(a, j)
+    /\ HaveBeenExposedTo_(j, pastCriminalRecordsOf_(a))
+    /\ GivenMore_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c)))
+    /\ EnabledToBeMore_(decisionOf_In_(j, c), meaningful)
+    => 
+    \exists x (Action(x) /\ Fair(x) /\
+        WillReceive_When_(a, x, atTheEndOf_(c))
+    )
+)
+","∀c ∀j ∀a ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (Criminal(a) ∧ (AccusedIn_(a, j) ∧ (HaveBeenExposedTo_(j, pastCriminalRecordsOf_(a)) ∧ (GivenMore_To_(j, room, _and_(thinkingHow_(rationally), puttingThePiecesTogetherIn_(c))) ∧ EnabledToBeMore_(decisionOf_In_(j, c), meaningful))))))) ⇒ ∃x (Action(x) ∧ (Fair(x) ∧ WillReceive_When_(a, x, atTheEndOf_(c)))))"
+"096","Argument 3","Claim","1","when the background of the convicted is 'dug' deeper and is revealed to mass of anonymous people, his privacy is being jeopardized","\forall c, m (
+    Convicted(c) /\ DugHow_(backgroundOf_(c), deeper) /\ MassOf_(m, anonymousPeople) /\ RevealedTo_(backgroundOf_(c), m)
+    => Jeopardized(privacyOf_(c))
+)
+","∀c ∀m ((Convicted(c) ∧ (DugHow_(backgroundOf_(c), deeper) ∧ (MassOf_(m, anonymousPeople) ∧ RevealedTo_(backgroundOf_(c), m)))) ⇒ Jeopardized(privacyOf_(c)))"
+"096","Argument 3","Premise","1","If finally he is proven innocent, he may feel embarrassed to face the public","\forall c, x, m (
+    ConvictedIn_(c, x) /\ JudicialCase(x) /\ DugHow_(backgroundOf_(c), deeper) /\ MassOf_(m, anonymousPeople) /\ RevealedTo_(backgroundOf_(c), m) /\ Proven_When_(c, innocent, endOf_(x))
+    => MayFeel_When_(c, embarassedTo_(facing_(thePublic)), endOf_(x))
+)
+","∀c ∀x ∀m ((ConvictedIn_(c, x) ∧ (JudicialCase(x) ∧ (DugHow_(backgroundOf_(c), deeper) ∧ (MassOf_(m, anonymousPeople) ∧ (RevealedTo_(backgroundOf_(c), m) ∧ Proven_When_(c, innocent, endOf_(x))))))) ⇒ MayFeel_When_(c, embarassedTo_(facing_(thePublic)), endOf_(x)))"
+"096","Argument 3","Premise","2","the crimes done by criminals should be brought to light and the public should be aware of it so that they will not become a victim as well","\forall x (
+    Criminal(x)
+    => 
+    \nested{F}{
+        \forall c (Crime(c) /\ Criminal(x) /\ Commited_(x, c) => BroughtToLight(c) /\ AwareOf_(thePublic, c))
+    }{
+        \causality{
+            DecreasesChancesOf_(F, _beingVictimOf_(thePublic, x))
+        }{
+            \oughttobe{*IsTrue(F)}
+        }
+    }
+)
+","∀x (Criminal(x) ⇒ (DecreasesChancesOf_(*factThat_(*forall__(""#v:c"", *_implies_(*_and_(_Crime(*varOf_(""#v:c"")), *_and_(_Criminal(x), _Commited_(x, *varOf_(""#v:c"")))), *_and_(_BroughtToLight(*varOf_(""#v:c"")), _AwareOf_(thePublic, *varOf_(""#v:c"")))))), _beingVictimOf_(thePublic, x)) ∧ (DecreasesChancesOf_(*factThat_(*forall__(""#v:c"", *_implies_(*_and_(_Crime(*varOf_(""#v:c"")), *_and_(_Criminal(x), _Commited_(x, *varOf_(""#v:c"")))), *_and_(_BroughtToLight(*varOf_(""#v:c"")), _AwareOf_(thePublic, *varOf_(""#v:c"")))))), _beingVictimOf_(thePublic, x)) ⇒ *OughtToBe(*forall__(""#v:c"", *_implies_(*_and_(_Crime(*varOf_(""#v:c"")), *_and_(_Criminal(x), _Commited_(x, *varOf_(""#v:c"")))), *_and_(_BroughtToLight(*varOf_(""#v:c"")), _AwareOf_(thePublic, *varOf_(""#v:c"")))))))))"
+"096","Conclusion","MajorClaim","1","the current way of the juries judging the case should be transformed and they should know the facts about the criminals they are dealing with","\oughttobe{Transformed(currentWayOf_To_(juries, judgingCases))}
+/\ \forall c, a, j (CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a) => \oughttobe{Knows_Before_(j, theFactsAbout_(a), comingToAConclusionFor_(c))})
+","(*OughtToBe(_Transformed(currentWayOf_To_(juries, judgingCases))) ∧ ∀c ∀a ∀j ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ Criminal(a)))) ⇒ *OughtToBe(_Knows_Before_(j, theFactsAbout_(a), comingToAConclusionFor_(c)))))"
+"096","Conclusion","Claim","1","they will be able to give a better and reliable as well as a fair judgment to the convicted","\forall c, a, j (
+    CriminalCase(c) /\ JuryIn_(j, c) /\ AccusedIn_(a, c) /\ Criminal(a)
+    =>
+    \wouldbetrueif{
+        Knows_Before_(j, theFactsAbout_(a), comingToAConclusionFor_(c))
+    }{
+        Fair(judgementGivenBy_To_(j, a))
+        /\ Reliable(judgementGivenBy_To_(j, a))
+        /\ Better(judgementGivenBy_To_(j, a))
+    }
+)
+","∀c ∀a ∀j ((CriminalCase(c) ∧ (JuryIn_(j, c) ∧ (AccusedIn_(a, c) ∧ Criminal(a)))) ⇒ (¬Knows_Before_(j, theFactsAbout_(a), comingToAConclusionFor_(c)) ∧ (Knows_Before_(j, theFactsAbout_(a), comingToAConclusionFor_(c)) ⇒ (Fair(judgementGivenBy_To_(j, a)) ∧ (Reliable(judgementGivenBy_To_(j, a)) ∧ Better(judgementGivenBy_To_(j, a)))))))"
+"041","Argument 1","Claim","1","students can learn invaluable experiences through the period of time working for the institutions they are assigned to","\exists s, i, p, e (Student(s) /\ TimePeriod(p) /\ Institution(i) /\ AssignedTo_During_(s, i, p) /\ Experience(e) /\ Invaluable(e) /\ Learns_During_(s, e, p))
+","∃s ∃i ∃p ∃e (Student(s) ∧ (TimePeriod(p) ∧ (Institution(i) ∧ (AssignedTo_During_(s, i, p) ∧ (Experience(e) ∧ (Invaluable(e) ∧ Learns_During_(s, e, p)))))))"
+"041","Argument 1","Premise","1","In most school curriculums, the courses are theoretical and often by instructors speaking to students sitting in the classroom","\most{c}{SchoolCurriculum(c)}{
+    \forall x (
+        Course(x) /\ PartOf_(x, c)
+        => Theoretical(x)
+        /\ \forall i, s (Student(s) /\ InstructorOf_(i, x) => SpeakingDuring_(i, x) /\ SittingDuring_(s, x))
+    )
+}
+","∀*A ∀*S ((∀c (*BelongsTo_(c, *A) ⇔ SchoolCurriculum(c)) ∧ ∀c ((*BelongsTo_(c, *A) ∧ ∀x ((Course(x) ∧ PartOf_(x, c)) ⇒ (Theoretical(x) ∧ ∀i ∀s ((Student(s) ∧ InstructorOf_(i, x)) ⇒ (SpeakingDuring_(i, x) ∧ SittingDuring_(s, x)))))) ⇒ *BelongsTo_(c, *S))) ⇒ *Most_(*S, *A))"
+"041","Argument 1","Premise","2","students might have little idea of the real challenges or the true situation when they enter the workforce after graduation","\exists c, s (
+    SchoolCurriculum(c)
+    /\ Student(s) /\ FollowedCurriculum_(s, c)
+    /\ \causality{
+            \forall x (
+                Course(x) /\ PartOf_(x, c)
+                => Theoretical(x)
+                /\ \forall i, s2 (Student(s2) /\ InstructorOf_(i, x) => SpeakingDuring_(i, x) /\ SittingDuring_(s2, x))
+            )
+        }{
+            \exists t (
+                Time(t) /\ Enters_AtTime_(s, workforce, t) /\ GraduatedBefore_(s, t)
+                /\ (HasLittleIdeaOf_AtTime_(s, realChallenges, t)
+                    \/ HasLittleIdeaOf_AtTime_(s, trueSituation, t))
+            )
+        }
+)
+","∃c ∃s (SchoolCurriculum(c) ∧ (Student(s) ∧ (FollowedCurriculum_(s, c) ∧ (∀x ((Course(x) ∧ PartOf_(x, c)) ⇒ (Theoretical(x) ∧ ∀i ∀s2 ((Student(s2) ∧ InstructorOf_(i, x)) ⇒ (SpeakingDuring_(i, x) ∧ SittingDuring_(s2, x))))) ∧ (∀x ((Course(x) ∧ PartOf_(x, c)) ⇒ (Theoretical(x) ∧ ∀i ∀s2 ((Student(s2) ∧ InstructorOf_(i, x)) ⇒ (SpeakingDuring_(i, x) ∧ SittingDuring_(s2, x))))) ⇒ ∃t (Time(t) ∧ (Enters_AtTime_(s, workforce, t) ∧ (GraduatedBefore_(s, t) ∧ (HasLittleIdeaOf_AtTime_(s, realChallenges, t) ∨ HasLittleIdeaOf_AtTime_(s, trueSituation, t))))))))))"
+"041","Argument 1","Premise","3","the internship, although without pay, can give them the experiences that money cannot buy","\exists s, i, e (
+    Student(s)
+    /\ Internship(i) /\ Completed_(s, i)
+    /\ Experience(e) /\ \not(CanBeBoughtWith_(e, money)) /\ Gave_To_(i, e, s)
+)
+","∃s ∃i ∃e (Student(s) ∧ (Internship(i) ∧ (Completed_(s, i) ∧ (Experience(e) ∧ (¬CanBeBoughtWith_(e, money) ∧ Gave_To_(i, e, s))))))"
+"041","Argument 2","Premise","1","As for the companies, the unpaid interns can no doubt save some money","\forall c, i, s (Company(c) /\ Student(s) /\ InternshipWith_(i, c) /\ DoesInternship_(s, i) /\ Unpaid(i) => SavesSome_For_(s, money, c))","∀c ∀i ∀s ((Company(c) ∧ (Student(s) ∧ (InternshipWith_(i, c) ∧ (DoesInternship_(s, i) ∧ Unpaid(i))))) ⇒ SavesSome_For_(s, money, c))"
+"041","Argument 2","Premise","2","the younger generations can help them generate new ideas as the students are not bound to restricted workload and they tend to have greater imagination, which can be essentially helpful when they are making a new advertisement or slogan","\exists c (
+    Company(c)
+    /\ \nested{F}{
+            \exists i (Idea(i) /\ New(i) /\ Helps_To_(youngerGenerations, c, gettingIdea_(i)))
+        }{
+            \causality{
+                \forall s (Student(s) => \not(BoundTo_(s, restrictedWorkload)))
+                /\ TendsToHaveMore_ThanOther_(students, imagination, workers)
+            }{
+                *IsTrue(F)
+            }
+            /\ \exists x (
+                    (Advertisement(x) \/ Slogan(x)) /\ New(x)
+                    /\ HelpfulTo_For_How_(F, c, making_(x), essentially)
+            )
+        }
+)
+","∃c (Company(c) ∧ (((∀s (Student(s) ⇒ ¬BoundTo_(s, restrictedWorkload)) ∧ TendsToHaveMore_ThanOther_(students, imagination, workers)) ∧ ((∀s (Student(s) ⇒ ¬BoundTo_(s, restrictedWorkload)) ∧ TendsToHaveMore_ThanOther_(students, imagination, workers)) ⇒ ∃i (Idea(i) ∧ (New(i) ∧ Helps_To_(youngerGenerations, c, gettingIdea_(i)))))) ∧ ∃x ((Advertisement(x) ∨ Slogan(x)) ∧ (New(x) ∧ HelpfulTo_For_How_(*factThat_(*exists__(""#v:i"", *_and_(_Idea(*varOf_(""#v:i"")), *_and_(_New(*varOf_(""#v:i"")), _Helps_To_(youngerGenerations, c, gettingIdea_(*varOf_(""#v:i""))))))), c, making_(x), essentially)))))"
+"041","Argument 2","Premise","3","they can start looking for potential employees and begin the training","\forall c (Company(c) => \causality{\exists i (InternOf_(i, c))}{Can_(c, lookingFor_Among_(potentialEmployees, internsOf_(c))) /\ Can_(c, beginTo_(training_(internsOf_(c))))})","∀c (Company(c) ⇒ (∃i InternOf_(i, c) ∧ (∃i InternOf_(i, c) ⇒ (Can_(c, lookingFor_Among_(potentialEmployees, internsOf_(c))) ∧ Can_(c, beginTo_(training_(internsOf_(c))))))))"
+"041","Argument 2","Claim","1","companies save time and resources for searching new staffs and organizing an orientation","\forall c (
+    Company(c) /\ \exists i InternOf_(i, c)
+    => Saves_For_(c, _and_(time, resources), _and_(searchingNew_(staffs), organizingA_(orientation)))
+)
+","∀c ((Company(c) ∧ ∃i InternOf_(i, c)) ⇒ Saves_For_(c, _and_(time, resources), _and_(searchingNew_(staffs), organizingA_(orientation))))"
+"041","Conclusion","MajorClaim","1","students can learn outside the textbook and classroom with a real working experiences that can be a great opportunity for future job consideration whereas organizations earn much more as they can not only save time and money but also be enlightened by what young people have to say","\forall o, i (
+    Organisation(o) /\ InternOf_(i, o) /\ Student(i)
+    =>
+        \causality{
+            \exists e (RealWorkingExperience(e) /\ Aquires_(i, e) /\ CanBeA_(e, greatOpportunityFor_(futureJobConsideration)))
+        }{
+            Can_(i, learningHow_(outsideTheTextbook))
+        }
+        /\
+        \causality{
+            Can_(o, saving_(time)) /\ Can_(o, saving_(money)) /\ CanBe_(o, englightenedBy_(what_HasToSay(i)))
+        }{
+            EarnsMuchMore(o)
+        }
+)
+","∀o ∀i ((Organisation(o) ∧ (InternOf_(i, o) ∧ Student(i))) ⇒ ((∃e (RealWorkingExperience(e) ∧ (Aquires_(i, e) ∧ CanBeA_(e, greatOpportunityFor_(futureJobConsideration)))) ∧ (∃e (RealWorkingExperience(e) ∧ (Aquires_(i, e) ∧ CanBeA_(e, greatOpportunityFor_(futureJobConsideration)))) ⇒ Can_(i, learningHow_(outsideTheTextbook)))) ∧ ((Can_(o, saving_(time)) ∧ (Can_(o, saving_(money)) ∧ CanBe_(o, englightenedBy_(what_HasToSay(i))))) ∧ ((Can_(o, saving_(time)) ∧ (Can_(o, saving_(money)) ∧ CanBe_(o, englightenedBy_(what_HasToSay(i))))) ⇒ EarnsMuchMore(o)))))"
+"039","Introduction","MajorClaim","1","there are some reasons for human beings to travel to outer space","\exists r (ReasonFor_To_(r, humans, travelingTo_(outerSpace)))","∃r ReasonFor_To_(r, humans, travelingTo_(outerSpace))"
+"039","Argument 1","Claim","1","many facts about solar system can be discovered","\many{f}{Fact(f) /\ About_(f, solarSystem)}{CanBe_ThanksTo_(f, discovered, spaceTravel)}","∀*A ∀*S ((∀f (*BelongsTo_(f, *A) ⇔ (Fact(f) ∧ About_(f, solarSystem))) ∧ ∀f ((*BelongsTo_(f, *A) ∧ CanBe_ThanksTo_(f, discovered, spaceTravel)) ⇒ *BelongsTo_(f, *S))) ⇒ *Many_(*S, *A))"
+"039","Argument 1","Premise","1","a picture of planet earth proved that the earth is round, not flat","\nested{F}{Round(earth) /\ \not(Flat(earth))}{\exists p (Picture(p) /\ Proved_(p, F) /\ TakenFrom_(p, outerSpace)) /\ Is_(fact#1, F)}","(∃p (Picture(p) ∧ (Proved_(p, *factThat_(*_and_(_Round(earth), *not_(_Flat(earth))))) ∧ TakenFrom_(p, outerSpace))) ∧ Is_(fact#1, *factThat_(*_and_(_Round(earth), *not_(_Flat(earth))))))"
+"039","Argument 1","Premise","2","it is the earth which goes around the sun, not vice versa","\nested{F}{GoesAround_(earth, sun) /\ \not(GoesAround_(sun, earth))}{*IsTrue(F) /\ Is_(fact#2, F)} /\ DiscoveredThanksTo_(fact#2, outerSpace)","(((GoesAround_(earth, sun) ∧ ¬GoesAround_(sun, earth)) ∧ Is_(fact#2, *factThat_(*_and_(_GoesAround_(earth, sun), *not_(_GoesAround_(sun, earth)))))) ∧ DiscoveredThanksTo_(fact#2, outerSpace))"
+"039","Argument 1","Premise","3","If it was not for the space exploration, we would never know these facts","\nested{F}{Knows_(we, fact#1) /\ Knows_(we, fact#2)}{*IsTrue(F) /\ WouldntBeTrueWithout_(F, spaceTravel)}","((Knows_(we, fact#1) ∧ Knows_(we, fact#2)) ∧ WouldntBeTrueWithout_(*factThat_(*_and_(_Knows_(we, fact#1), _Knows_(we, fact#2))), spaceTravel))"
+"039","Argument 2","Claim","1","people can know more about the planet earth itself","CanDo_ThanksTo_(people, knowingMoreAbout_(earth), spaceTravel)","CanDo_ThanksTo_(people, knowingMoreAbout_(earth), spaceTravel)"
+"039","Argument 2","Premise","1","By observing planet earth from outer space, people can find out ample things for example about the atmosphere of the planet earth","\letset{S}{k}{
+	Knowledge(k) /\ Ample(k) /\ CanDo_By_(people, findingOut_(k), observing_From_(earth, outerSpace))
+}{
+	\exists k (Knowledge(k) /\ *BelongsTo_(k, S) /\ About_(k, atmosphereOf_(earth))) /\ Is_(S, knowledgeSet#1)
+}
+","∀S (∀k (*BelongsTo_(k, S) ⇔ (Knowledge(k) ∧ (Ample(k) ∧ CanDo_By_(people, findingOut_(k), observing_From_(earth, outerSpace))))) ⇒ (∃k (Knowledge(k) ∧ (*BelongsTo_(k, S) ∧ About_(k, atmosphereOf_(earth)))) ∧ Is_(S, knowledgeSet#1)))"
+"039","Argument 2","Premise","2","With this knowledge, people can work on something to prevent earth hazards such as global warming","\several{h}{Hazard(h) /\ OccuringOn_(h, earth) /\ \exists s (Something(s) /\ CanDo_ThanksTo_(people, workingOn_(s), knowledgeSet#1) /\ Preventing_(s, h))}
+ /\
+\exists s (Something(s) /\ CanDo_ThanksTo_(people, workingOn_(s), knowledgeSet#1) /\ Preventing_(s, globalWarming))
+","(∃*h ∃*h* (((Hazard(*h) ∧ (OccuringOn_(*h, earth) ∧ ∃s (Something(s) ∧ (CanDo_ThanksTo_(people, workingOn_(s), knowledgeSet#1) ∧ Preventing_(s, *h))))) ∧ (Hazard(*h*) ∧ (OccuringOn_(*h*, earth) ∧ ∃s (Something(s) ∧ (CanDo_ThanksTo_(people, workingOn_(s), knowledgeSet#1) ∧ Preventing_(s, *h*)))))) ∧ ¬(*h = *h*)) ∧ ∃s (Something(s) ∧ (CanDo_ThanksTo_(people, workingOn_(s), knowledgeSet#1) ∧ Preventing_(s, globalWarming))))"
+"039","Argument 3","Claim","1","a great deal of sophisticated technology can be invented","\many{t}{Technology(t) ∧ Sophisticated(t)}{CanBe_ThanksTo_(t, invented, spaceTravel)}","∀*A ∀*S ((∀t (*BelongsTo_(t, *A) ⇔ (Technology(t) ∧ Sophisticated(t))) ∧ ∀t ((*BelongsTo_(t, *A) ∧ CanBe_ThanksTo_(t, invented, spaceTravel)) ⇒ *BelongsTo_(t, *S))) ⇒ *Many_(*S, *A))"
+"039","Argument 3","Premise","1","As astronauts need to travel to outer space which does not have any oxygen to breathe in, scientists are compelled to do research on the oxygen tanks","\causality{
+        \forall a (Astronaut(a) => NeedsTo_(a, travelingTo_(outerSpace)) /\ \not(Contains_(outerSpace, oxygen)))
+    }{
+        CompelledTo_For_(scientists, researchingOn_(oxygenTanks), spaceTravel)
+}
+","(∀a (Astronaut(a) ⇒ (NeedsTo_(a, travelingTo_(outerSpace)) ∧ ¬Contains_(outerSpace, oxygen))) ∧ (∀a (Astronaut(a) ⇒ (NeedsTo_(a, travelingTo_(outerSpace)) ∧ ¬Contains_(outerSpace, oxygen))) ⇒ CompelledTo_For_(scientists, researchingOn_(oxygenTanks), spaceTravel)))"
+"039","Argument 3","Premise","2","Oxygen tanks, for instance, are proved useful not only in outer space but also underwater","UsefulFor_(oxygenTanks, spaceTravel) ∧ UsefulFor_(oxygenTanks, goingUnderwater)","(UsefulFor_(oxygenTanks, spaceTravel) ∧ UsefulFor_(oxygenTanks, goingUnderwater))"
+"039","Argument 3","Premise","3","spaceships, communication satellites and space pens also contribute a lot to the society","ContributesALotTo_(spaceships, society) ∧ ContributesALotTo_(communicationSatellites, society) ∧ ContributesALotTo_(spacepens, society)","(ContributesALotTo_(spaceships, society) ∧ (ContributesALotTo_(communicationSatellites, society) ∧ ContributesALotTo_(spacepens, society)))"
+"039","Conclusion","MajorClaim","1","human beings should travel to outer space","\oughttobe{TravelTo_(humanBeings, outerSpace)}","*OughtToBe(_TravelTo_(humanBeings, outerSpace))"
+"180","Introduction","MajorClaim","1","groups provide a place for people to gain experiences or achieve goals","\forall g (Group(g) => ProvidesA_For_To_(g, place, people, gaining_(experiences)) \/ ProvidesA_For_To_(g, place, people, achieving_(goals)))","∀g (Group(g) ⇒ (ProvidesA_For_To_(g, place, people, gaining_(experiences)) ∨ ProvidesA_For_To_(g, place, people, achieving_(goals))))"
+"180","Argument 1","Premise","1","humans are a part of the society, and the society includes a wide variety of groups","\forall h (Human(h) => PartOf_(h, society)) /\ \many{g}{Group(g)}{Incudes_(society, g)}","(∀h (Human(h) ⇒ PartOf_(h, society)) ∧ ∀*A ∀*S ((∀g (*BelongsTo_(g, *A) ⇔ Group(g)) ∧ ∀g ((*BelongsTo_(g, *A) ∧ Incudes_(society, g)) ⇒ *BelongsTo_(g, *S))) ⇒ *Many_(*S, *A)))"
+"180","Argument 1","Claim","1","the groups play an essential role in the process of socialization, from children to adults","PlayA_RoleIn_(groups, important, processOf_For_(socialisation, children)) /\ PlayA_RoleIn_(groups, important, processOf_For_(socialisation, adults))","(PlayA_RoleIn_(groups, important, processOf_For_(socialisation, children)) ∧ PlayA_RoleIn_(groups, important, processOf_For_(socialisation, adults)))"
+"180","Argument 1","Premise","2","We begin taking part in groups or organizations during the early days of life, and especially most people continue their social participation in all through life","\forall p (Person(p) => Begins_During_(p, takingPartIn_(*union__(groups, organisations)), earlyDaysOf_(lifeOf_(p))))
+/\
+\most{p}{Person(p)}{Continues_Through_(p, takingPartIn_(*union__(groups, organisations)), lifeOf_(p))}
+","(∀p (Person(p) ⇒ Begins_During_(p, takingPartIn_(*union__(groups, organisations)), earlyDaysOf_(lifeOf_(p)))) ∧ ∀*A ∀*S ((∀p (*BelongsTo_(p, *A) ⇔ Person(p)) ∧ ∀p ((*BelongsTo_(p, *A) ∧ Continues_Through_(p, takingPartIn_(*union__(groups, organisations)), lifeOf_(p))) ⇒ *BelongsTo_(p, *S))) ⇒ *Most_(*S, *A)))"
+"180","Argument 1","Premise","3","By making teamwork, the children in schools may learn to how to get along with others","\exists c (Children(c) => Learns_By_(c, howTo_(gettingAlongWith_(others)), teamWorkingWhere_(school)))","∃c (Children(c) ⇒ Learns_By_(c, howTo_(gettingAlongWith_(others)), teamWorkingWhere_(school)))"
+"180","Argument 1","Premise","4","As university students, it is likely for them to join student organization of their major in order to expand their experiences or communicate with others","\most{s}{Student(s) /\ AttendingTo_(s, university)}{\exists o (OrganisationOf_(o, majorOf_(s)) /\ (Joined_WithGoal_(s, o, expanding_(experiencesOf_(s))) \/ Joined_WithGoal_(s, o, communicatingWith_(others))))}","∀*A ∀*S ((∀s (*BelongsTo_(s, *A) ⇔ (Student(s) ∧ AttendingTo_(s, university))) ∧ ∀s ((*BelongsTo_(s, *A) ∧ ∃o (OrganisationOf_(o, majorOf_(s)) ∧ (Joined_WithGoal_(s, o, expanding_(experiencesOf_(s))) ∨ Joined_WithGoal_(s, o, communicatingWith_(others))))) ⇒ *BelongsTo_(s, *S))) ⇒ *Most_(*S, *A))"
+"180","Argument 1","Premise","5","After graduating from schools, employees might go to business associations for various business resources and benefits","\exists e, s, a (Employee(e) /\ GraduatedFrom_(e, s) /\ BusinessAssociation(a) /\ WentTo_For_(e, a, variousBusinessResourcesAndBenefits))","∃e ∃s ∃a (Employee(e) ∧ (GraduatedFrom_(e, s) ∧ (BusinessAssociation(a) ∧ WentTo_For_(e, a, variousBusinessResourcesAndBenefits))))"
+"180","Argument 1","Claim","2","almost of us live in the environment of groups","\most{p}{Person(p)}{LiveInTheEnvironmentOf_(p, groups)}","∀*A ∀*S ((∀p (*BelongsTo_(p, *A) ⇔ Person(p)) ∧ ∀p ((*BelongsTo_(p, *A) ∧ LiveInTheEnvironmentOf_(p, groups)) ⇒ *BelongsTo_(p, *S))) ⇒ *Most_(*S, *A))"
+"180","Argument 2","Claim","1","By participating in an organization, it is a positive way for people to obtain some experiences on a particular purpose","\forall p (Person(p)  => \exists x, o, e (Purpose(x) /\ Organisation(o) /\ ExperienceOn_(e, x) /\ IsA_WayFor_To_(participatingIn_(o), positive, p, obtaining_(e))))","∀p (Person(p) ⇒ ∃x ∃o ∃e (Purpose(x) ∧ (Organisation(o) ∧ (ExperienceOn_(e, x) ∧ IsA_WayFor_To_(participatingIn_(o), positive, p, obtaining_(e))))))"
+"180","Argument 2","Premise","1","A solid group can be a suited environment, which provides people to improve themselves or broaden their horizons","\exists g, p (Group(g) /\ Solid(g) /\ Person(p) /\ (SuitedFor_(g, improving_(p)) \/ SuitedFor_(g, broadening_(p))))","∃g ∃p (Group(g) ∧ (Solid(g) ∧ (Person(p) ∧ (SuitedFor_(g, improving_(p)) ∨ SuitedFor_(g, broadening_(p))))))"
+"180","Argument 2","Premise","2","as a student majoring in mass media, I have taken part in mass media student group for a year","\exists g, p (StudentGroup(g) /\ ForStudentsIn_(g, massMedia) /\ TimePeriod(p) /\ StudentDuringTheWhole_(me, p) /\ TookPartIn_DuringTheWhole_(me, g, p) /\ Lasted_(p, _year(1)) /\ MajoringIn_DuringTheWhole_(me, massMedia, p))","∃g ∃p (StudentGroup(g) ∧ (ForStudentsIn_(g, massMedia) ∧ (TimePeriod(p) ∧ (StudentDuringTheWhole_(me, p) ∧ (TookPartIn_DuringTheWhole_(me, g, p) ∧ (Lasted_(p, _year(1)) ∧ MajoringIn_DuringTheWhole_(me, massMedia, p)))))))"
+"180","Argument 2","Premise","3","When being in the department of art, I have not only learned how to do a project, but also known some famous artists during the term","\exists p (Period(p) /\ BeingIn_DuringTheWhole_(me, universityDepartmentOf_(art), p) /\ Learned_During_(me, howTo_(doingA_(project)), p) /\ \exists a (Artist(a) /\ Known_During_(me, a, p)))","∃p (Period(p) ∧ (BeingIn_DuringTheWhole_(me, universityDepartmentOf_(art), p) ∧ (Learned_During_(me, howTo_(doingA_(project)), p) ∧ ∃a (Artist(a) ∧ Known_During_(me, a, p)))))"
+"180","Argument 2","Premise","4","it is advantage which increase an opportunity on my resume for the sake of getting a better job","AdvantageFor_To_(havingParticipatedInSome_(groups), me, increasing_(opportunitiesFor_To_(me, gettingABetter_(job))))","AdvantageFor_To_(havingParticipatedInSome_(groups), me, increasing_(opportunitiesFor_To_(me, gettingABetter_(job))))"
+"180","Argument 3","Claim","1","groups and organizations would lead people to take action or achieve their goal","\forall x ((Group(x) \/ Organisation(x) => \exists p (Person(p) /\ (Leads_To_(x, p, takingAction) \/ \exists g (GoalOf_(g, p) /\ Leads_To_(x, p, achieving_(g)))))))","∀x ((Group(x) ∨ Organisation(x)) ⇒ ∃p (Person(p) ∧ (Leads_To_(x, p, takingAction) ∨ ∃g (GoalOf_(g, p) ∧ Leads_To_(x, p, achieving_(g))))))"
+"180","Argument 3","Premise","1","there are various charities in the world","\several{c}{Charity(c)}","∃*c ∃*c* ((Charity(*c) ∧ Charity(*c*)) ∧ ¬(*c = *c*))"
+"180","Argument 3","Premise","2","Tzu Chi, a non-profit Buddhism organization in Taiwan, is famous for contributing to the social and community services, and medical care","Organisation(tzuChi)
+/\ NonProfit(tzuChi)
+/\ BasedIN_(tzuChi, taiwan)
+/\ FamousFor_(tzuchi, contributingTo_(_and_(_and_(socialServices, communityServices), medicalCare)))
+","(Organisation(tzuChi) ∧ (NonProfit(tzuChi) ∧ (BasedIN_(tzuChi, taiwan) ∧ FamousFor_(tzuchi, contributingTo_(_and_(_and_(socialServices, communityServices), medicalCare))))))"
+"180","Argument 3","Premise","3","They bring hopes and inspire others with their generous spirit","\exists x Brings_To_(tzuChi, hope, x) /\ \exists x (\not(PartOf_(x, tzuChi)) /\ Inspires_WithTheir__(tzuChi, x, generous, spirit))","(∃x Brings_To_(tzuChi, hope, x) ∧ ∃x (¬PartOf_(x, tzuChi) ∧ Inspires_WithTheir__(tzuChi, x, generous, spirit)))"
+"180","Argument 3","Premise","4","For accomplishing their missions, the charity should gather people who are volunteers and sponsors for those difficult tasks","\forall c (Charity(c) => \forall m (MissionOf_(m, c) => Should_For_(c, both_And_(gathering_(volunteers), gathering_(sponsors)), accomplishing_(m)) /\ DifficultTask(accomplishing_(m))))","∀c (Charity(c) ⇒ ∀m (MissionOf_(m, c) ⇒ (Should_For_(c, both_And_(gathering_(volunteers), gathering_(sponsors)), accomplishing_(m)) ∧ DifficultTask(accomplishing_(m)))))"
+"180","Argument 3","Premise","5","they lit the light for the poor and victims","\forall c (Charity(c) /\ \forall m (MissionOf_(m, c) => Accomplishing_(c, m)) => LitTheLightFor_(c, poors) /\ LitTheLightFor_(c, victims))","∀c ((Charity(c) ∧ ∀m (MissionOf_(m, c) ⇒ Accomplishing_(c, m))) ⇒ (LitTheLightFor_(c, poors) ∧ LitTheLightFor_(c, victims)))"
+"180","Argument 3","Premise","6","they could have chance to help the people in need from all over the world","CouldHaveTheChanceTo_(charities, helping_(peopleInNeedFrom_(allOver_(world))))","CouldHaveTheChanceTo_(charities, helping_(peopleInNeedFrom_(allOver_(world))))"
+"180","Conclusion","MajorClaim","1","groups or organizations are a vital part for us in plenty of aspects in different ages and in different backgrounds","\several{a}{
+    \several{b}{
+        Age(a) /\ Background(b) /\
+        \letset{P}{p}{Person(p) /\ HasAge_(p, a) /\ HasBackground_(p, b)}{
+            \many{x}{Aspect(x)}{VitalPartFor_InAspect_(*union__(groups, organizations), P, x)}
+        }
+    }
+}
+","∃*a ∃*a* ((∃*b ∃*b* (((Age(*a) ∧ (Background(*b) ∧ ∀P (∀p (*BelongsTo_(p, P) ⇔ (Person(p) ∧ (HasAge_(p, *a) ∧ HasBackground_(p, *b)))) ⇒ ∀*A ∀*S ((∀x (*BelongsTo_(x, *A) ⇔ Aspect(x)) ∧ ∀x ((*BelongsTo_(x, *A) ∧ VitalPartFor_InAspect_(*union__(groups, organizations), P, x)) ⇒ *BelongsTo_(x, *S))) ⇒ *Many_(*S, *A))))) ∧ (Age(*a) ∧ (Background(*b*) ∧ ∀P (∀p (*BelongsTo_(p, P) ⇔ (Person(p) ∧ (HasAge_(p, *a) ∧ HasBackground_(p, *b*)))) ⇒ ∀*A ∀*S ((∀x (*BelongsTo_(x, *A) ⇔ Aspect(x)) ∧ ∀x ((*BelongsTo_(x, *A) ∧ VitalPartFor_InAspect_(*union__(groups, organizations), P, x)) ⇒ *BelongsTo_(x, *S))) ⇒ *Many_(*S, *A)))))) ∧ ¬(*b = *b*)) ∧ ∃*b ∃*b* (((Age(*a*) ∧ (Background(*b) ∧ ∀P (∀p (*BelongsTo_(p, P) ⇔ (Person(p) ∧ (HasAge_(p, *a*) ∧ HasBackground_(p, *b)))) ⇒ ∀*A ∀*S ((∀x (*BelongsTo_(x, *A) ⇔ Aspect(x)) ∧ ∀x ((*BelongsTo_(x, *A) ∧ VitalPartFor_InAspect_(*union__(groups, organizations), P, x)) ⇒ *BelongsTo_(x, *S))) ⇒ *Many_(*S, *A))))) ∧ (Age(*a*) ∧ (Background(*b*) ∧ ∀P (∀p (*BelongsTo_(p, P) ⇔ (Person(p) ∧ (HasAge_(p, *a*) ∧ HasBackground_(p, *b*)))) ⇒ ∀*A ∀*S ((∀x (*BelongsTo_(x, *A) ⇔ Aspect(x)) ∧ ∀x ((*BelongsTo_(x, *A) ∧ VitalPartFor_InAspect_(*union__(groups, organizations), P, x)) ⇒ *BelongsTo_(x, *S))) ⇒ *Many_(*S, *A)))))) ∧ ¬(*b = *b*))) ∧ ¬(*a = *a*))"
+"066","Introduction","MajorClaim","1","technology plays a key role in promoting traditional techniques and lifestyles","\exists r (RoleIn_(r, promoting_(_and_(traditionalTechniques, lifestyles))) /\ PlayedBy_(r, technology) /\ Key(r))","∃r (RoleIn_(r, promoting_(_and_(traditionalTechniques, lifestyles))) ∧ (PlayedBy_(r, technology) ∧ Key(r)))"
+"066","Argument 1","Claim","1","In terms of time and space, technology makes it more efficient and effective to promote the traditional skills and ways of life","MakesItMore_To_(technology, efficientInTermsOf_(_and_(time, space)), promoting_(*union__(traditionalSkills, traditionalWaysOf_(life))))","MakesItMore_To_(technology, efficientInTermsOf_(_and_(time, space)), promoting_(*union__(traditionalSkills, traditionalWaysOf_(life))))"
+"066","Argument 1","Premise","1","In the past, only when people went to the local place could they experience the specific traditional lifestyles","\forall p, t, x, l (
+    Person(p)
+    /\ Time(t) /\ InThePast(t)
+    /\ Place(x)
+    /\ TraditionalLifestyleIn_(l, x) /\ Specific(l)
+    => (Experienced_When_(p, l, t) <=> WentTo_When_(p, x, t))
+)
+","∀p ∀t ∀x ∀l ((Person(p) ∧ (Time(t) ∧ (InThePast(t) ∧ (Place(x) ∧ (TraditionalLifestyleIn_(l, x) ∧ Specific(l)))))) ⇒ (Experienced_When_(p, l, t) ⇔ WentTo_When_(p, x, t)))"
+"066","Argument 1","Premise","2","This means individuals who were engaged in work and therefore could not spare time to travel or restricted by traffic conditions had to miss the chance to appreciate the traditional skills","\forall i, p, s (
+    Individual(i)
+    /\ TimePeriod(p)
+    /\ TraditionalSkills(s)
+    /\ (\causality{EngagedIn_During_(i, work, p)}
+                {\not Could_During_(i, sparing_To_(time, travelling), p)}
+        \/ RestrictedBy_During_(i, conditionsOf_(traffic), p))
+    => HasTo_During_(p, missingTheChanceTo_(appreciating_(s)), p)
+)
+","∀i ∀p ∀s ((Individual(i) ∧ (TimePeriod(p) ∧ (TraditionalSkills(s) ∧ ((EngagedIn_During_(i, work, p) ∧ (EngagedIn_During_(i, work, p) ⇒ ¬Could_During_(i, sparing_To_(time, travelling), p))) ∨ RestrictedBy_During_(i, conditionsOf_(traffic), p))))) ⇒ HasTo_During_(p, missingTheChanceTo_(appreciating_(s)), p))"
+"066","Argument 1","Premise","3","with the access to the Internet, one of the greatest innovations in modern society, humankind can acquire the traditional techniques displayed online anytime, anywhere","\forall p, t, x, y (
+    Person(p) /\ Time(t) /\ Place(y)
+    /\ LocatedIn_When_(p, y, t)
+    /\ TraditionalTechnique(x) /\ DisplayedOnline(x)
+    => Can_With_When_(p, aquiring_(x), accessTo_(internet), t)
+)
+","∀p ∀t ∀x ∀y ((Person(p) ∧ (Time(t) ∧ (Place(y) ∧ (LocatedIn_When_(p, y, t) ∧ (TraditionalTechnique(x) ∧ DisplayedOnline(x)))))) ⇒ Can_With_When_(p, aquiring_(x), accessTo_(internet), t))"
+"066","Argument 2","Claim","1","technology enriches the way of displaying traditional cultural heritage, making it more vivid and appealing","Enriches_(technology, wayOf_(displaying_(traditionalCulturalHeritage))) /\ Makes_More_(technology, traditionalCulturalHeritage, vivid) /\ Makes_More_(technology, traditionalCulturalHeritage, appealing)","(Enriches_(technology, wayOf_(displaying_(traditionalCulturalHeritage))) ∧ (Makes_More_(technology, traditionalCulturalHeritage, vivid) ∧ Makes_More_(technology, traditionalCulturalHeritage, appealing)))"
+"066","Argument 2","Premise","1","China has successfully promoted traditional techniques in the Shanghai World Expo, using a variety of state-of-the-art technological methods, such as robots and LED screens","\exists v (
+    VarietyOf_(v, stateOfTheArtMethods)
+    /\ \exists r (Robot(r) /\ Includes_(v, r))
+    /\ \exists s (LEDScreen(s) /\ Includes_(v, s))
+    /\ Promoted_In_How_(china, traditionalTechniques, shanghaiWorldExpo, successfully)
+)
+","∃v (VarietyOf_(v, stateOfTheArtMethods) ∧ (∃r (Robot(r) ∧ Includes_(v, r)) ∧ (∃s (LEDScreen(s) ∧ Includes_(v, s)) ∧ Promoted_In_How_(china, traditionalTechniques, shanghaiWorldExpo, successfully))))"
+"066","Argument 2","Premise","2","many tourists around the world marveled at the perfect synthesis of the modern technology and the traditional culture","\exists s (
+    SynthesisOf_And_(s, modernTechnology, traditionalCulture)
+    /\ Perfect(s)
+    /\ DoneAt_(s, shanghaiWorldExpo)
+    /\  \many{t}{Tourist(t)}{MarvelledAt_(t, s)}
+)
+","∃s (SynthesisOf_And_(s, modernTechnology, traditionalCulture) ∧ (Perfect(s) ∧ (DoneAt_(s, shanghaiWorldExpo) ∧ ∀*A ∀*S ((∀t (*BelongsTo_(t, *A) ⇔ Tourist(t)) ∧ ∀t ((*BelongsTo_(t, *A) ∧ MarvelledAt_(t, s)) ⇒ *BelongsTo_(t, *S))) ⇒ *Many_(*S, *A)))))"
+"066","Argument 3","Claim","1","some people are concerned that technology may have a detrimental effect on the traditional lifestyles","\exists p (Person(p) /\ ConcernedThat_(p, _mayHaveA_EffectOn_(technology, detrimental, traditionalLifestyles)))
+","∃p (Person(p) ∧ ConcernedThat_(p, _mayHaveA_EffectOn_(technology, detrimental, traditionalLifestyles)))"
+"066","Argument 3","Premise","1","especially youngsters, are crazier about fresh and advanced things, such as digital products, thus becoming indifferent to traditional techniques","\forall p (DigitalProduct(p) => Fresh(p) /\ Advanced(p))
+/\
+\causality{
+    \forall t (
+        Fresh(t) /\ Advanced(t)
+        => CrazierAbout_(youngsters, t)
+    )
+}{
+   Becoming_(youngsters, indifferentTo_(traditionalTechniques))
+}
+","(∀p (DigitalProduct(p) ⇒ (Fresh(p) ∧ Advanced(p))) ∧ (∀t ((Fresh(t) ∧ Advanced(t)) ⇒ CrazierAbout_(youngsters, t)) ∧ (∀t ((Fresh(t) ∧ Advanced(t)) ⇒ CrazierAbout_(youngsters, t)) ⇒ Becoming_(youngsters, indifferentTo_(traditionalTechniques)))))"
+"066","Argument 3","Premise","2","people tend to follow the trend back to the tradition in the recent years","TendTo_During_(people, following_(trendBackToTheTradition), recentYears)","TendTo_During_(people, following_(trendBackToTheTradition), recentYears)"
+"066","Conclusion","MajorClaim","1","technology indeed supports the preservation and promotion of traditional techniques and lifestyles","Supports_(technology, preservationOf_(traditionalTechniques))
+/\ Supports_(technology, promotionOf_(traditionalTechniques))
+/\ Supports_(technology, preservationOf_(traditionalLifestyles))
+/\ Supports_(technology, promotionOf_(traditionalLifestyles))
+","(Supports_(technology, preservationOf_(traditionalTechniques)) ∧ (Supports_(technology, promotionOf_(traditionalTechniques)) ∧ (Supports_(technology, preservationOf_(traditionalLifestyles)) ∧ Supports_(technology, promotionOf_(traditionalLifestyles)))))"
+"112","Argument 1","Claim","1","There are clearly advantages to exams","\exists a (AdvantageOf_(a, exams))","∃a AdvantageOf_(a, exams)"
+"112","Argument 1","Premise","1","They help to ensure fairness by imposing the same conditions on all exam candidates","\forall e (Exam(e) => 
+    \causality{
+            \forall x, y (CandidateFor_(x, e) /\ CandidateFor_(y, e) => (SameThan_(conditionsOf_On_(x, e), conditionsOf_On_(y, e))))
+        }{
+            HelpsTo_(e, ensuring_(fairness))
+    }
+)
+","∀e (Exam(e) ⇒ (∀x ∀y ((CandidateFor_(x, e) ∧ CandidateFor_(y, e)) ⇒ SameThan_(conditionsOf_On_(x, e), conditionsOf_On_(y, e))) ∧ (∀x ∀y ((CandidateFor_(x, e) ∧ CandidateFor_(y, e)) ⇒ SameThan_(conditionsOf_On_(x, e), conditionsOf_On_(y, e))) ⇒ HelpsTo_(e, ensuring_(fairness)))))"
+"112","Argument 1","Premise","2","They are also relatively versatile; different types of exam questions, for example, multiple-choice questions and essay tasks, can test different sorts of reasoning ability","\causality{
+        \exists qt1, qt2 (QuestionType(qt1) /\ QuestionType(qt2)
+        /\ DifferentThan_(qt1, qt2)
+        /\ DifferentThan_(sortsOf_(reasoningAbilitiesTestedBy_(qt1)), sortsOf_(reasoningAbilitiesTestedBy_(qt2))))
+    }
+    {
+        VersatileHow_(exams, relatively)
+}
+/\ QuestionType(multipleChoiceQuestions)
+/\ QuestionType(essayTasks)
+/\ DifferentThan_(multipleChoiceQuestions, essayTasks)
+/\ DifferentThan_(sortsOf_(reasoningAbilitiesTestedBy_(multipleChoiceQuestions)), sortsOf_(reasoningAbilitiesTestedBy_(essayTasks)))
+","((∃qt1 ∃qt2 (QuestionType(qt1) ∧ (QuestionType(qt2) ∧ (DifferentThan_(qt1, qt2) ∧ DifferentThan_(sortsOf_(reasoningAbilitiesTestedBy_(qt1)), sortsOf_(reasoningAbilitiesTestedBy_(qt2)))))) ∧ (∃qt1 ∃qt2 (QuestionType(qt1) ∧ (QuestionType(qt2) ∧ (DifferentThan_(qt1, qt2) ∧ DifferentThan_(sortsOf_(reasoningAbilitiesTestedBy_(qt1)), sortsOf_(reasoningAbilitiesTestedBy_(qt2)))))) ⇒ VersatileHow_(exams, relatively))) ∧ (QuestionType(multipleChoiceQuestions) ∧ (QuestionType(essayTasks) ∧ (DifferentThan_(multipleChoiceQuestions, essayTasks) ∧ DifferentThan_(sortsOf_(reasoningAbilitiesTestedBy_(multipleChoiceQuestions)), sortsOf_(reasoningAbilitiesTestedBy_(essayTasks)))))))"
+"112","Argument 1","Claim","2","exams also have some drawbacks","\exists d (DrawbackOf_(d, exams))","∃d DrawbackOf_(d, exams)"
+"112","Argument 1","Premise","3","Test-wise candidates can often perform well on exams without having good underlying knowledge or skills","\most{e}{Exam(e)}{
+    \most{c}{
+        CandidateFor_(c, e)
+        /\ TestWise(c)
+        /\ \not(Good(underlyingKnowledgeOf_RelativeTo_(c, e)))
+        /\ \not(Good(skillsOf_RelativeTo_(c, e)))
+    }{
+        Good(performancesOf_On_(c, e))
+    }
+}
+","∀*A ∀*S ((∀e (*BelongsTo_(e, *A) ⇔ Exam(e)) ∧ ∀e ((*BelongsTo_(e, *A) ∧ ∀*A ∀*S ((∀c (*BelongsTo_(c, *A) ⇔ (CandidateFor_(c, e) ∧ (TestWise(c) ∧ (¬Good(underlyingKnowledgeOf_RelativeTo_(c, e)) ∧ ¬Good(skillsOf_RelativeTo_(c, e)))))) ∧ ∀c ((*BelongsTo_(c, *A) ∧ Good(performancesOf_On_(c, e))) ⇒ *BelongsTo_(c, *S))) ⇒ *Most_(*S, *A))) ⇒ *BelongsTo_(e, *S))) ⇒ *Most_(*S, *A))"
+"112","Argument 1","Premise","4","some test-takers perform cannot achieve a satisfying result because of anxiety","\exists e, c (Exam(e) /\ CandidateFor_(c, e) /\ \causality{Anxious(c)}{\not(Satisfying(resultsOf_On_(c, e)))})","∃e ∃c (Exam(e) ∧ (CandidateFor_(c, e) ∧ (Anxious(c) ∧ (Anxious(c) ⇒ ¬Satisfying(resultsOf_On_(c, e))))))"
+"112","Argument 1","Premise","5","teachers and learners focus only on theses aspects of the curriculum that are likely to be tested, thus narrowing the educational experience for all","\nested{F}{
+        \forall x, a, c ((Teacher(x) \/ Learner(x)) /\ CourseOf_(c, x) /\ AspectOf_(a, curriculumOf_(c)) => (FocusOn_(x, a)
+        <=> LikelyToBe_(a, testedIn_(c))))
+    }{
+        *IsTrue(F) /\ (\forall x ((Teacher(x) \/ Learner(x)) => Narrows_(F, educationalExperienceOf_(x))))
+}
+","(∀x ∀a ∀c (((Teacher(x) ∨ Learner(x)) ∧ (CourseOf_(c, x) ∧ AspectOf_(a, curriculumOf_(c)))) ⇒ (FocusOn_(x, a) ⇔ LikelyToBe_(a, testedIn_(c)))) ∧ ∀x ((Teacher(x) ∨ Learner(x)) ⇒ Narrows_(*factThat_(*forall__(""#v:x"", *forall__(""#v:a"", *forall__(""#v:c"", *_implies_(*_and_(*_or_(_Teacher(*varOf_(""#v:x"")), _Learner(*varOf_(""#v:x""))), *_and_(_CourseOf_(*varOf_(""#v:c""), *varOf_(""#v:x"")), _AspectOf_(*varOf_(""#v:a""), curriculumOf_(*varOf_(""#v:c""))))), *_iff_(_FocusOn_(*varOf_(""#v:x""), *varOf_(""#v:a"")), _LikelyToBe_(*varOf_(""#v:a""), testedIn_(*varOf_(""#v:c""))))))))), educationalExperienceOf_(x))))"
+"112","Argument 2","Claim","1","A number of measures should be taken to address these concerns","\oughttobe{
+    \several{m}{
+        Measure(m) /\ \exists d (DrawbacksOf_(d, exams) /\ Addresses_(m, d)) /\ Taken(m)
+    }
+}
+","*OughtToBe(*exists__(""#v:*m"", *exists__(""#v:*m*"", *_and_(*_and_(*_and_(_Measure(*varOf_(""#v:*m"")), *_and_(*exists__(""#v:d"", *_and_(_DrawbacksOf_(*varOf_(""#v:d""), exams), _Addresses_(*varOf_(""#v:*m""), *varOf_(""#v:d"")))), _Taken(*varOf_(""#v:*m"")))), *_and_(_Measure(*varOf_(""#v:*m*"")), *_and_(*exists__(""#v:d"", *_and_(_DrawbacksOf_(*varOf_(""#v:d""), exams), _Addresses_(*varOf_(""#v:*m*""), *varOf_(""#v:d"")))), _Taken(*varOf_(""#v:*m*""))))), *not_(_Equals(*varOf_(""#v:*m""), *varOf_(""#v:*m*"")))))))"
+"112","Argument 2","Premise","1","exams should match the content and activities of the learning environment","\oughttobe{
+    \forall e (Exam(e) =>
+        Matches_(e, contentOf_(learningEnvironmentOf_(e)))
+        /\
+        Matches_(e, activitiesOf_(learningEnvironmentOf_(e)))
+    )
+}
+","*OughtToBe(*forall__(""#v:e"", *_implies_(_Exam(*varOf_(""#v:e"")), *_and_(_Matches_(*varOf_(""#v:e""), contentOf_(learningEnvironmentOf_(*varOf_(""#v:e"")))), _Matches_(*varOf_(""#v:e""), activitiesOf_(learningEnvironmentOf_(*varOf_(""#v:e""))))))))"
+"112","Argument 2","Premise","2","Exam task should be varied to give fair opportunities to candidates with different types of skills","\forall e (Exam(e)
+    => \causality{
+            Varied(tasksOf_(e)) => GivesFairOpportunitiesTo_(e, candidatesOf_(e))
+        }{
+            \oughttobe{Varied(tasksOf_(e))}
+        }
+)
+","∀e (Exam(e) ⇒ ((Varied(tasksOf_(e)) ⇒ GivesFairOpportunitiesTo_(e, candidatesOf_(e))) ∧ ((Varied(tasksOf_(e)) ⇒ GivesFairOpportunitiesTo_(e, candidatesOf_(e))) ⇒ *OughtToBe(_Varied(tasksOf_(e))))))"
+"112","Argument 2","Premise","3","Other types of assessment should also be considered, assignment writing, for example, to assess independent learning and research skills, or group projects, to measure teamwork ability","\oughttobe{
+    Considered(assignmentWriting) /\ Considered(groupProjects)
+}
+/\ Assesses_(assignmentWriting, independantLearning)
+/\ Assesses_(assignmentWriting, researchSkills)
+/\ Assesses_(groupProjects, teamWorkAbility)
+","(*OughtToBe(*_and_(_Considered(assignmentWriting), _Considered(groupProjects))) ∧ (Assesses_(assignmentWriting, independantLearning) ∧ (Assesses_(assignmentWriting, researchSkills) ∧ Assesses_(groupProjects, teamWorkAbility))))"
+"112","Conclusion","MajorClaim","1","exams have a role to play in ensuring proper and objective assessment of achievement","\exists r (
+    RolePlayedBy_(r, exams)
+        /\
+    (
+        RoleIn_(r, ensuringThat_Is_(assessmentOf_(achievement), proper))
+            \/
+        RoleIn_(r, ensuringThat_Is_(assessmentOf_(achievement), objective))
+    )
+)
+","∃r (RolePlayedBy_(r, exams) ∧ (RoleIn_(r, ensuringThat_Is_(assessmentOf_(achievement), proper)) ∨ RoleIn_(r, ensuringThat_Is_(assessmentOf_(achievement), objective))))"
+"112","Conclusion","Claim","1","exams need to be carefully designed and supplemented with other forms of evaluation if they are to be a truly useful component of the education system","UsefulComponentOf_(exams, educationSystem) =>
+    \forall e (Exam(e) => CarefullyDesigned(e))
+                /\
+    \exists f (FormOfEvaluation(f) /\ DifferentFrom_(f, exams) /\ SupplementedWith_(exams, f))
+","(UsefulComponentOf_(exams, educationSystem) ⇒ (∀e (Exam(e) ⇒ CarefullyDesigned(e)) ∧ ∃f (FormOfEvaluation(f) ∧ (DifferentFrom_(f, exams) ∧ SupplementedWith_(exams, f)))))"

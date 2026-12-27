@@ -1,0 +1,15 @@
+.vscode/*
+__pycache__/*
+*.pyc
+query_history.txt
+.file_processor_state.json
+.DS_Store
+logs/*
+translations_log/*
+HUGGINGFACE_TOKEN.txt
+ft-output/
+ft-output-test/
+ft-output-kfold/
+models/
+prompt_templates/logic_translation/archive/
+temp_dryrun.py

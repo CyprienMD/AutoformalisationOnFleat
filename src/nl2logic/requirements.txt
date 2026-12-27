@@ -1,0 +1,7 @@
+wtpsplit
+openai
+pydantic
+python-dotenv
+torch
+ollama # my addition
+pysmt # added for my augmentation of the code
