@@ -1,5 +1,5 @@
 """
-SimFOL: similarity metric between two first-order formulas (David et al., 2026), adapted to our formalism.
+SimFOL: similarity metric between two first-order formulas (David et al., 2026) (https://arxiv.org/abs/2604.12534), adapted to our formalism.
 
 The entry point is `simFOL_comparison(hyp_lark, ref_lark)`. Both formulas (Lark trees) get their bound variables
 renamed and their quantifiers removed, are converted to pysmt, then to CNF, and the resulting clauses/literals are
@@ -12,8 +12,6 @@ The file has two parts, delimited by banner comments:
 - "SECTION WITH IMPORTED CODE": the SimFOL implementation itself (SBERT helpers, literal / clause / formula-set
   similarities), reused from the original work.
 """
-
-# Code to adapt the SimFOL metric to our subject (David et Al., 2026).
 
 
 import itertools

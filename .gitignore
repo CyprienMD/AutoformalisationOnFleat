@@ -11,5 +11,5 @@ ft-output/
 ft-output-test/
 ft-output-kfold/
 models/
+misc/
 prompt_templates/logic_translation/archive/
-temp_dryrun.py
